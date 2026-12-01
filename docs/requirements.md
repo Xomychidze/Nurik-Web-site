@@ -41,13 +41,13 @@
   - **AC-01** Given any section is visible, When I press ҚАЗ/РУС/ENG, Then all labels, content, the page title and `<html lang>` change to that language, and the scroll position stays.
   - **AC-02** Given I chose РУС, When I reload or share the URL, Then the page opens in Russian.
 - **US02** As an employer, I want to see education and work quickly so that I can judge the candidate's background.
-  - **AC-03** Given I open the site, When I click "Education", Then I see KBTU, the major, the high school and the SOC analyst role.
+  - **AC-03** Given I open the site, When I open "About" and "Experience", Then I see KBTU, the major, the school, Outpeer and the SOC analyst role with dates.
 - **US03** As a phone user, I want a usable menu so that I can navigate on a small screen.
   - **AC-04** Given a 390 px wide screen, When I tap the menu button, Then the navigation opens; When I tap a link, Then it closes and scrolls to the section.
   - **AC-05** Given a 360–1920 px screen, Then there is no horizontal scrolling.
 - **US04** As a keyboard or screen-reader user, I want accessible navigation so that I can use the site without a mouse.
   - **AC-06** Given I press Tab on load, Then "Skip to content" appears first, and every control is reachable with a visible focus outline.
-  - **AC-07** Given reduced motion is enabled in the OS, Then the typing, glitch, ticker and reveal animations are disabled.
+  - **AC-07** Given reduced motion is enabled in the OS, Then the hero line reveal, marquee, rotating badge and scroll reveals are disabled.
 - **US05** As a visitor, I want to contact Nurik without seeing his private data so that he stays safe.
   - **AC-08** Given the contact section, Then GitHub/Telegram links open in a new tab with `rel="noopener noreferrer"`, and no phone, email or address is shown.
   - **AC-09** Given the deployed site, When I open `http://…`, Then I am redirected to `https://…`, and the response has CSP and `X-Frame-Options` headers.
@@ -63,14 +63,15 @@
 | Must | FR-01..FR-09, NFR-01..05 (core content, i18n, responsive, privacy, security headers) | 1 |
 | Must | Deployment to free hosting (Vercel) + HTTPS (AC-09) | 1 |
 | Should | FR-10 motion, FR-11 mobile menu polish, FR-12 404 | 2 |
-| Should | Tests T-01..T-12 + traceability, agentic review fixes | 2 |
+| Should | Tests T-01..T-18 + traceability, agentic review fixes | 2 |
 | Could | Easter eggs (Konami code, console message) | 2 |
 | Won't (now) | Login area, blog, 4th language | — |
 
-**Iteration 1** (prompt → first deployed version). **Iteration 2** (fixes after the teacher checkpoints and the agentic review).
-Changes after each checkpoint: _record here after each supervision (date, what the teacher said, what changed)._
+**Iteration 1** (prompt → v1 → owner reviews → v4 content). **Iteration 2** (hosting change, deployment, agentic review, tests and fixes).
+Changes after each review checkpoint:
 
 - 2026-12-01 (owner review of v1): v1 ("SOC console" neon theme) looked too generic and AI-made → redesigned as an editorial streetwear poster (cream/ink/orange/teal, condensed display type). Courses section removed at the owner's request; day/night theme toggle dropped (FR-10 and AC-10/11 rewritten).
 - 2026-12-01 (owner review of v2): added Experience section (KMF, koz AI, Freedom, outsourcing), school and Outpeer tiles; projects replaced with game projects (GameHub, Forest Racing) and Outpeer work; Telegram link added.
 - 2026-12-01 (owner review of v3, dates from CV): experience filled (KMF, Koz AI, Freedom Pay with dates and results); projects = Outpeer AI Engineer course (Crime Recognition, Emotion Recognition, Movie Recommender) + Unity games from CV; outsourcing row and non-CV games removed; achievements: Senate Head of Education, ICPC 2024, CTF 2024.
 - 2026-12-01: hosting changed from InfinityFree to Vercel (teacher allowed any working host). Security headers moved from `.htaccess` to `vercel.json`; `.htaccess` kept for Apache hosts.
+- 2026-12-01 (agentic review + automated tests): contrast raised to WCAG AA, headings readable without JS, native language names for screen readers, canonical/hreflang URLs, language switch keeps the current section in place (T-01 drift 68 px → 1 px).
