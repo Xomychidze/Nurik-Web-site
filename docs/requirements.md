@@ -4,7 +4,7 @@
 - **Audience:** SE course teacher and classmates; potential employers and internship leads (SOC / pentest); club members (Web3 Club KBTU).
 - **User goals:** quickly understand who Nurik is, what he studies, what he has built, and how to reach him, in their own language and on any device.
 - **Scope:** a single-page static website with 7 sections (home, about: KBTU / school / Outpeer, experience, projects, beyond class, plans, contact) and three languages.
-- **Constraints:** InfinityFree free plan (static files + Apache, `mail()` disabled, occasional anti-bot JS challenge); no purchased hosting, domain or subscriptions; deadline 06.12.2026.
+- **Constraints:** free static hosting only (Vercel Hobby plan, chosen after the teacher allowed any free host; InfinityFree was tried first, but the new account's FTP was not yet active); no purchased hosting, domain or subscriptions; deadline 06.12.2026.
 - **Exclusions:** authentication and private areas (not needed, so there is no fake login page), contact forms, blog/CMS, analytics.
 - **Risks:** R1 oversharing personal data → privacy classification (T2); R2 wrong Kazakh translation → manual review by the owner; R3 InfinityFree downtime or challenge page → keep a source backup in the repo and a zip; R4 AI-fabricated claims → every claim is checked by the owner, and unknown facts are marked `TODO`.
 
@@ -61,7 +61,7 @@
 | Priority | Item | Iteration |
 |---|---|---|
 | Must | FR-01..FR-09, NFR-01..05 (core content, i18n, responsive, privacy, security headers) | 1 |
-| Must | Deployment to InfinityFree + HTTPS (AC-09) | 1 |
+| Must | Deployment to free hosting (Vercel) + HTTPS (AC-09) | 1 |
 | Should | FR-10 motion, FR-11 mobile menu polish, FR-12 404 | 2 |
 | Should | Tests T-01..T-12 + traceability, agentic review fixes | 2 |
 | Could | Easter eggs (Konami code, console message) | 2 |
@@ -73,3 +73,4 @@ Changes after each checkpoint: _record here after each supervision (date, what t
 - 2026-12-01 (owner review of v1): v1 ("SOC console" neon theme) looked too generic and AI-made → redesigned as an editorial streetwear poster (cream/ink/orange/teal, condensed display type). Courses section removed at the owner's request; day/night theme toggle dropped (FR-10 and AC-10/11 rewritten).
 - 2026-12-01 (owner review of v2): added Experience section (KMF, koz AI, Freedom, outsourcing), school and Outpeer tiles; projects replaced with game projects (GameHub, Forest Racing) and Outpeer work; Telegram link added.
 - 2026-12-01 (owner review of v3, dates from CV): experience filled (KMF, Koz AI, Freedom Pay with dates and results); projects = Outpeer AI Engineer course (Crime Recognition, Emotion Recognition, Movie Recommender) + Unity games from CV; outsourcing row and non-CV games removed; achievements: Senate Head of Education, ICPC 2024, CTF 2024.
+- 2026-12-01: hosting changed from InfinityFree to Vercel (teacher allowed any working host). Security headers moved from `.htaccess` to `vercel.json`; `.htaccess` kept for Apache hosts.

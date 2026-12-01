@@ -5,7 +5,7 @@ Design: an editorial streetwear poster. Giant condensed type, cream paper with i
 
 - **Languages:** Kazakh, Russian, English (switch from the header on every screen; the choice is kept in `?lang=` and in localStorage)
 - **Stack:** plain HTML + CSS + JavaScript. No framework, no build step, no external requests (self-hosted fonts, no analytics)
-- **Hosting:** InfinityFree (free subdomain, HTTPS)
+- **Hosting:** Vercel (free `*.vercel.app` subdomain, HTTPS by default). The teacher allowed any free hosting; `.htaccess` is kept so the same folder also works on Apache hosts such as InfinityFree.
 
 ## Structure
 
@@ -13,7 +13,8 @@ Design: an editorial streetwear poster. Giant condensed type, cream paper with i
 site/                    ← upload THIS folder's contents to InfinityFree /htdocs
   index.html             layout and semantic structure (no text content)
   404.html               trilingual 404 page
-  .htaccess              HTTPS redirect, security headers, CSP, 404, UTF-8
+  vercel.json            security headers + CSP on Vercel
+  .htaccess              the same rules for Apache hosts (InfinityFree)
   robots.txt
   assets/css/style.css   all styles
   assets/css/fonts.css   @font-face for self-hosted fonts
@@ -36,14 +37,16 @@ cd site && python3 -m http.server 8000     # open http://localhost:8000/?lang=kk
 node tests/check-i18n.mjs
 ```
 
-## Deploy (InfinityFree)
+## Deploy (Vercel)
 
-1. Create an account at infinityfree.com and add a free subdomain.
-2. In the control panel, issue the free SSL certificate for the subdomain and wait until it shows as active.
-3. Open the File Manager (or FTP), go to `htdocs/`, delete the default `index2.html`, and upload everything from `site/`, including `.htaccess`.
-4. Open `https://<subdomain>/?lang=kk`, then `?lang=ru` and `?lang=en`, and run the deployed-site tests from `docs/requirements.md`.
+1. Push this repository to GitHub.
+2. On vercel.com: **Add New → Project → Import** the repository.
+3. Set **Root Directory** = `site`, **Framework Preset** = Other, leave the build command empty.
+4. Deploy, then open `https://<project>.vercel.app/?lang=kk`, `?lang=ru`, `?lang=en` and run the deployed-site tests from `docs/requirements.md`.
 
-> Upload `.htaccess` only after SSL is active. Its HTTPS redirect will break the site if no certificate exists yet.
+Every push to `main` redeploys automatically. `404.html` is served for unknown paths, and `vercel.json` adds the security headers.
+
+Alternative (Apache / InfinityFree): upload the contents of `site/` to `htdocs/`. Upload `.htaccess` only after the SSL certificate is active.
 
 ## Licence
 

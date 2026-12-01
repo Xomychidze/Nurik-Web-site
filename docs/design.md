@@ -46,7 +46,7 @@ A static client-side site with no backend and no build step. Three layers are ke
 | Structure | `index.html` | Semantic landmarks (`header`, `nav`, `main`, `section`, `footer`) and `data-i18n` keys |
 | Presentation | `assets/css/style.css`, `fonts.css` | Design tokens, editorial poster style, responsive breakpoints, motion; self-hosted fonts |
 | Behaviour | `assets/js/app.js` | i18n engine, renderers, mobile menu, scroll reveal, easter egg |
-| Server config | `.htaccess` | HTTPS redirect, security headers, CSP, 404, charset |
+| Server config | `vercel.json` (Vercel), `.htaccess` (Apache) | Security headers, CSP; HTTPS and 404 handled by the host |
 
 **Language switching.** On load, `pickInitialLang()` checks `?lang=`, then localStorage, then the browser language, and falls back to `en`. `setLang()` sets `<html lang>`, the title and meta tags, fills every `[data-i18n]` node, re-renders the lists, updates `?lang=` with `history.replaceState`, and saves the choice. There is no page reload, so the scroll position stays.
 
@@ -60,7 +60,10 @@ A static client-side site with no backend and no build step. Three layers are ke
    - Pro: no third-party requests (privacy, NFR-04), a strict `'self'`-only CSP is possible, and Kazakh letters (Cyrillic Extended subset) are guaranteed.
    - Con: ~200 KB of font files to host and update ourselves; licences must be shipped (OFL files in `assets/fonts/`).
 3. **No contact form.** InfinityFree disables `mail()`, and a form would add spam and input-validation risk. Links to GitHub/Telegram are safer and work on any host.
-4. **No authentication.** No private content is needed. A cosmetic login would get no credit and only adds attack surface.
+4. **Vercel instead of InfinityFree.**
+   - Pro: HTTPS from the first deploy, auto-deploy on every push to GitHub, no anti-bot interstitial page, and headers set in `vercel.json`.
+   - Con: differs from the hosting named in the brief (allowed by the teacher). The site depends on a commercial free tier.
+5. **No authentication.** No private content is needed. A cosmetic login would get no credit and only adds attack surface.
 
 **Reuse.** Fonts: Oswald, Inter, Cormorant Garamond — SIL Open Font License 1.1, taken from the Fontsource npm packages (`@fontsource/*` 5.3.0), licence texts in `site/assets/fonts/`. All code was written for this project (AI-assisted) and is MIT licensed. Visual references: Pinterest landing-page shots (layout ideas only, no assets copied).
 
