@@ -239,16 +239,26 @@
   /* ---------- init ---------- */
   function init() {
     if (window.SITE_PORTRAIT) {
-      var img = $(".js-portrait");
+      var img = el("img", "portrait");
       img.src = window.SITE_PORTRAIT;
-      img.hidden = false;
+      img.alt = "";
+      $(".hero__art").insertBefore(img, $(".badge-rot"));
       document.body.classList.add("has-portrait");
     }
 
     setLang(pickInitialLang());
 
     document.querySelectorAll("[data-lang]").forEach(function (b) {
-      b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+      b.addEventListener("click", function () {
+        // keep the reader on the same section: texts differ in length between languages
+        var anchor = null, offset = 0;
+        document.querySelectorAll("main > section[id]").forEach(function (sec) {
+          var top = sec.getBoundingClientRect().top;
+          if (top <= 120) { anchor = sec; offset = top; }
+        });
+        setLang(b.getAttribute("data-lang"));
+        if (anchor) window.scrollTo(0, anchor.getBoundingClientRect().top + window.scrollY - offset);
+      });
     });
 
     // mobile menu
