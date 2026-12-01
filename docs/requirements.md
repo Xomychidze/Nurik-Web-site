@@ -3,7 +3,7 @@
 ## Audience, goals, scope
 - **Audience:** SE course teacher and classmates; potential employers and internship leads (SOC / pentest); club members (Web3 Club KBTU).
 - **User goals:** quickly understand who Nurik is, what he studies, what he has built, and how to reach him, in their own language and on any device.
-- **Scope:** a single-page static website with 7 sections (home, education & work, courses, projects, beyond class, plans, contact), three languages, and two themes.
+- **Scope:** a single-page static website with 6 sections (home, about: education & work, projects, beyond class, plans, contact) and three languages.
 - **Constraints:** InfinityFree free plan (static files + Apache, `mail()` disabled, occasional anti-bot JS challenge); no purchased hosting, domain or subscriptions; deadline 06.12.2026.
 - **Exclusions:** authentication and private areas (not needed, so there is no fake login page), contact forms, blog/CMS, analytics.
 - **Risks:** R1 oversharing personal data → privacy classification (T2); R2 wrong Kazakh translation → manual review by the owner; R3 InfinityFree downtime or challenge page → keep a source backup in the repo and a zip; R4 AI-fabricated claims → every claim is checked by the owner, and unknown facts are marked `TODO`.
@@ -15,12 +15,12 @@
 | FR-02 | The visitor can switch between kk / ru / en from the header on every screen, without reloading or losing position. |
 | FR-03 | The chosen language is reflected in the URL (`?lang=`) and remembered for the next visit. |
 | FR-04 | The education section shows KBTU, the major (Information Systems) and the previous high school. |
-| FR-05 | The courses section lists subjects with short, accurate descriptions. |
+| FR-05 | The home section shows a short stats strip (year of study, shift length) and links to the projects and about sections. |
 | FR-06 | The projects section shows projects with tech tags; external links appear only when safe to publish. |
 | FR-07 | The "Beyond class" section lists hobbies, achievements and extracurricular activities. |
 | FR-08 | The plans section shows future study and career plans. |
 | FR-09 | The contact section provides professional links (GitHub, Telegram) and a privacy statement. |
-| FR-10 | The visitor can switch between day-shift (light) and night-shift (dark) themes; the choice is remembered. |
+| FR-10 | Decorative motion (hero line reveal, marquee, rotating badge, scroll reveals) runs on load and scroll, and is switched off by the OS reduced-motion setting. |
 | FR-11 | Mobile visitors get a menu button that opens and closes the navigation (and closes with Esc). |
 | FR-12 | Unknown URLs show a trilingual 404 page with a link home. |
 
@@ -32,7 +32,7 @@
 | NFR-03 | Accessibility | Semantic landmarks, skip link, correct `lang` attribute, alt/ARIA for non-text content, keyboard operable, visible focus, WCAG AA contrast, `prefers-reduced-motion` respected. |
 | NFR-04 | Privacy | No phone, address, IIN, student ID, grades or documents; no cookies, trackers or third-party requests. |
 | NFR-05 | Security | HTTPS only; CSP without inline scripts; `X-Frame-Options`, `nosniff`, `Referrer-Policy`; no secrets in the repo; DOM built with `textContent`. |
-| NFR-06 | Performance | Total page weight < 100 KB, no external fonts or libraries; Lighthouse performance ≥ 90 on mobile. |
+| NFR-06 | Performance | Total page weight < 300 KB (fonts self-hosted, subset), no external libraries or CDNs; Lighthouse performance ≥ 90 on mobile. |
 | NFR-07 | Maintainability | All text in one file (`content.js`) with an identical key structure for the 3 languages, checked by `tests/check-i18n.mjs`. |
 | NFR-08 | Compatibility | Works in current Chrome, Firefox, Safari and Edge, desktop and mobile. |
 
@@ -52,8 +52,8 @@
   - **AC-08** Given the contact section, Then GitHub/Telegram links open in a new tab with `rel="noopener noreferrer"`, and no phone, email or address is shown.
   - **AC-09** Given the deployed site, When I open `http://…`, Then I am redirected to `https://…`, and the response has CSP and `X-Frame-Options` headers.
 - **US06** As a visitor, I want a fun experience so that I remember the site.
-  - **AC-10** Given night or day theme, When I press the theme button, Then the theme switches and persists after reload.
-  - **AC-11** Given the coffee meter, When I press "Refill", Then the level rises; at 100% a toast appears.
+  - **AC-10** Given reduced motion is off, When the page loads, Then the hero lines slide in and the marquee and badge move; When I scroll, Then cards fade in.
+  - **AC-11** Given any page, When I type ↑↑↓↓←→←→BA, Then the cards wobble and a toast with the "bounty" message appears in the current language.
 - **US07** As a visitor who mistyped a URL, I want a helpful error page.
   - **AC-12** Given `/does-not-exist`, Then the trilingual 404 page appears with a link home.
 
@@ -62,10 +62,12 @@
 |---|---|---|
 | Must | FR-01..FR-09, NFR-01..05 (core content, i18n, responsive, privacy, security headers) | 1 |
 | Must | Deployment to InfinityFree + HTTPS (AC-09) | 1 |
-| Should | FR-10 theme, FR-11 mobile menu polish, FR-12 404 | 2 |
+| Should | FR-10 motion, FR-11 mobile menu polish, FR-12 404 | 2 |
 | Should | Tests T-01..T-12 + traceability, agentic review fixes | 2 |
-| Could | Easter eggs (Konami code, console message), coffee meter | 2 |
+| Could | Easter eggs (Konami code, console message) | 2 |
 | Won't (now) | Login area, blog, 4th language | — |
 
 **Iteration 1** (prompt → first deployed version). **Iteration 2** (fixes after the teacher checkpoints and the agentic review).
 Changes after each checkpoint: _record here after each supervision (date, what the teacher said, what changed)._
+
+- 2026-12-01 (owner review of v1): v1 ("SOC console" neon theme) looked too generic and AI-made → redesigned as an editorial streetwear poster (cream/ink/orange/teal, condensed display type). Courses section removed at the owner's request; day/night theme toggle dropped (FR-10 and AC-10/11 rewritten).

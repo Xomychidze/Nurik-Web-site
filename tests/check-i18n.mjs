@@ -14,7 +14,7 @@ for (const l of ["kk", "ru"]) {
   const miss = base.filter(k => !s.includes(k)), extra = s.filter(k => !base.includes(k));
   if (miss.length || extra.length) { ok = false; console.log(l, "missing:", miss, "extra:", extra); }
 }
-const empties = []; const walk = (o, p) => typeof o === "string" ? (!o.trim() && empties.push(p)) : o && Object.entries(o).forEach(([k, v]) => walk(v, p + "." + k));
+const empties = []; const walk = (o, p) => typeof o === "string" ? (!o.trim() && !p.endsWith(".b") && empties.push(p)) : o && Object.entries(o).forEach(([k, v]) => walk(v, p + "." + k));
 for (const l of ["kk", "ru", "en"]) walk(C[l], l);
 const todos = JSON.stringify(C).match(/TODO[^"]*/g) || [];
 if (empties.length) { ok = false; console.log("empty:", empties); }

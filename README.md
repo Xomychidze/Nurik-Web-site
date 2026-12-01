@@ -1,10 +1,10 @@
 # nurik.soc: personal website (TSIS #01, Software Engineering, KBTU)
 
 A personal website about Nurik (Timuruly Nurmukhamed): a KBTU Information Systems student, SOC analyst and future web pentester.
-The joke behind the design is a SOC console that treats the owner as the incident: alert ticker, terminal, severity tags, coffee meter, and a day-shift/night-shift theme.
+Design: an editorial streetwear poster. Giant condensed type, cream paper with ink and hot orange, sticker labels, and dry jokes ("Sleep: 404 not found").
 
 - **Languages:** Kazakh, Russian, English (switch from the header on every screen; the choice is kept in `?lang=` and in localStorage)
-- **Stack:** plain HTML + CSS + JavaScript. No framework, no build step, no external requests (no CDN fonts, no analytics)
+- **Stack:** plain HTML + CSS + JavaScript. No framework, no build step, no external requests (self-hosted fonts, no analytics)
 - **Hosting:** InfinityFree (free subdomain, HTTPS)
 
 ## Structure
@@ -15,9 +15,11 @@ site/                    ← upload THIS folder's contents to InfinityFree /htdo
   404.html               trilingual 404 page
   .htaccess              HTTPS redirect, security headers, CSP, 404, UTF-8
   robots.txt
-  assets/css/style.css   all styles, two themes (night / day)
+  assets/css/style.css   all styles
+  assets/css/fonts.css   @font-face for self-hosted fonts
+  assets/fonts/          Oswald, Inter, Cormorant (OFL 1.1) — woff2 + licences
   assets/js/content.js   ALL text in kk / ru / en  ← edit content here
-  assets/js/app.js       behaviour: i18n, theme, menu, terminal, status, easter egg
+  assets/js/app.js       behaviour: i18n, rendering, mobile menu, reveal, easter egg
   assets/img/favicon.svg
 docs/                    requirements, design, UML (Mermaid)
 tests/check-i18n.mjs     checks that all three languages have the same keys
@@ -46,4 +48,4 @@ node tests/check-i18n.mjs
 ## Licence
 
 Code: MIT (see `LICENSE`). Text content and personal information © 2026 Timuruly Nurmukhamed. All rights reserved.
-No third-party code, fonts or images are used. Emoji are rendered by the visitor's system font.
+Fonts: Oswald, Inter, Cormorant Garamond (SIL OFL 1.1, via Fontsource). No other third-party code or images.

@@ -8,7 +8,7 @@ Out of scope: login/authentication, databases, contact forms that send email (In
 - `site/index.html`: structure only. Text nodes use `data-i18n="path.to.key"` and are filled at runtime.
 - `site/assets/js/content.js`: the only place for user-visible text. `window.SITE_CONTENT = { en, ru, kk }`.
 - `site/assets/js/app.js`: behaviour. Build DOM with `textContent` only. Never use `innerHTML` with content.
-- `site/assets/css/style.css`: tokens at the top. Themes are `[data-theme="night"]` and `[data-theme="day"]`.
+- `site/assets/css/style.css`: tokens at the top. Palette: paper, ink, orange, teal. Fonts are self-hosted (`fonts.css`); never add a CDN.
 - `site/.htaccess`: HTTPS + security headers + CSP. The CSP forbids inline scripts and styles, so do not add `<script>` blocks, `style=""` attributes or `on*=""` handlers.
 - `docs/`: requirements (FR/NFR/US/AC IDs) and design/UML. Keep IDs stable.
 
@@ -17,7 +17,7 @@ Out of scope: login/authentication, databases, contact forms that send email (In
 - Do not invent facts about the owner. If information is missing, write `TODO:` and ask.
 - Never publish a phone number, address, IIN, student ID, grades or documents.
 - Every animation needs to respect `prefers-reduced-motion`.
-- Keep colour contrast at WCAG AA in both themes. Interactive elements need a visible `:focus-visible` style.
+- Keep colour contrast at WCAG AA (dark text on orange/teal, never white). Interactive elements need a visible `:focus-visible` style.
 - Mobile first. Check widths of 360, 390, 768 and 1366 px. There must be no horizontal scroll.
 
 ## Commands

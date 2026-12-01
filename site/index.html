@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="night">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nurik — student by day, SOC analyst by night</title>
   <meta name="description" content="Personal website of Timuruly Nurmukhamed (Nurik): Information Systems student at KBTU, SOC analyst, future web pentester.">
-  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#efe9dd">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nurik — student by day, SOC analyst by night">
   <meta property="og:description" content="Personal website of Nurik: KBTU student, SOC analyst, future web pentester.">
@@ -13,185 +13,176 @@
   <link rel="alternate" hreflang="ru" href="?lang=ru">
   <link rel="alternate" hreflang="en" href="?lang=en">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
 
-  <header class="topbar" id="top">
-    <a class="logo" href="#home" aria-label="nurik.soc — home">
-      <span class="logo__dot" aria-hidden="true"></span>nurik<span class="logo__soc">.soc</span><span class="cursor" aria-hidden="true">_</span>
-    </a>
-
-    <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav">
-      <span class="burger__lines" aria-hidden="true"></span>
-      <span class="visually-hidden" data-i18n="ui.menu">Menu</span>
-    </button>
-
+  <header class="top" id="top">
+    <a class="logo" href="#top">Nurik<sup>®</sup></a>
     <nav id="site-nav" class="nav" aria-label="Main">
       <ul>
-        <li><a href="#home" data-i18n="nav.home">Home</a></li>
-        <li><a href="#education" data-i18n="nav.education">Education</a></li>
-        <li><a href="#learning" data-i18n="nav.learning">Courses</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
         <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
         <li><a href="#life" data-i18n="nav.life">Beyond class</a></li>
         <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
     </nav>
-
-    <div class="controls">
+    <div class="top__right">
       <div class="lang" role="group" aria-labelledby="lang-label">
         <span id="lang-label" class="visually-hidden" data-i18n="ui.language">Language</span>
         <button type="button" data-lang="kk" lang="kk">ҚАЗ</button>
         <button type="button" data-lang="ru" lang="ru">РУС</button>
         <button type="button" data-lang="en" lang="en">ENG</button>
       </div>
-      <button type="button" class="theme-toggle" aria-pressed="false">
-        <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
-        <span class="theme-toggle__text">Night shift</span>
+      <a class="pill pill--dark top__cta" href="#contact"><span data-i18n="ui.sayHi">Say hi</span> <span aria-hidden="true">↗</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="burger__lines" aria-hidden="true"></span>
+        <span class="visually-hidden" data-i18n="ui.menu">Menu</span>
       </button>
     </div>
   </header>
 
-  <div class="ticker" aria-hidden="true"><div class="ticker__track"></div></div>
-
   <main id="main" tabindex="-1">
     <noscript><p class="noscript">Бұл сайтқа JavaScript қажет · Этому сайту нужен JavaScript · This site needs JavaScript.</p></noscript>
 
-    <!-- HERO -->
-    <section id="home" class="hero" aria-labelledby="hero-title">
-      <div class="hero__text">
-        <p class="badge badge--crit"><span class="pulse" aria-hidden="true"></span>INCIDENT #001 · HUMAN DETECTED</p>
-        <h1 id="hero-title" class="glitch" data-i18n="hero.hello">Hi, I'm Nurik</h1>
-        <p class="hero__tagline" data-i18n="hero.tagline"></p>
+    <!-- 01 HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="sq" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Personal site</span></p>
+      <h1 id="hero-title" class="hero__title js-hero-lines">Student by day. Analyst by night.</h1>
+
+      <div class="hero__art" aria-hidden="true">
+        <svg class="swirl" viewBox="0 0 600 600">
+          <defs>
+            <radialGradient id="sun" cx="38%" cy="35%" r="70%">
+              <stop offset="0" stop-color="#ffb26b"/><stop offset=".45" stop-color="#ff5a1a"/><stop offset="1" stop-color="#c2280b"/>
+            </radialGradient>
+            <linearGradient id="rib1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffd2a8"/><stop offset=".35" stop-color="#ff6a1f"/><stop offset=".75" stop-color="#b3200b"/><stop offset="1" stop-color="#1a0f0a"/>
+            </linearGradient>
+            <linearGradient id="rib2" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#121212"/><stop offset=".5" stop-color="#3b2a22"/><stop offset="1" stop-color="#ff7a2e"/>
+            </linearGradient>
+            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+          </defs>
+          <circle cx="300" cy="300" r="190" fill="url(#sun)"/>
+          <circle class="moon" cx="402" cy="212" r="96" fill="#111"/>
+          <g class="ribbons">
+            <path d="M40 420 C 150 240, 300 520, 420 330 S 600 120, 560 60" fill="none" stroke="url(#rib1)" stroke-width="46" stroke-linecap="round" filter="url(#soft)" opacity=".55"/>
+            <path d="M40 420 C 150 240, 300 520, 420 330 S 600 120, 560 60" fill="none" stroke="url(#rib1)" stroke-width="26" stroke-linecap="round"/>
+            <path d="M48 410 C 155 245, 300 505, 415 322" fill="none" stroke="#fff3e6" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            <path d="M80 520 C 220 470, 260 330, 380 380 S 520 540, 590 470" fill="none" stroke="url(#rib2)" stroke-width="18" stroke-linecap="round"/>
+            <path d="M20 250 C 120 120, 240 180, 270 90" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+          </g>
+        </svg>
+        <img class="portrait js-portrait" alt="" hidden>
+        <div class="badge-rot">
+          <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+            <text><textPath href="#circ" class="js-badge">NIGHT SHIFT • DAY SHIFT •</textPath></text></svg>
+          <span class="badge-rot__star">✶</span>
+        </div>
+        <p class="sticker sticker--hero" data-i18n="hero.sticker">Sleep: 404</p>
+      </div>
+
+      <div class="hero__foot">
         <p class="hero__intro" data-i18n="hero.intro"></p>
         <div class="hero__cta">
-          <a class="btn btn--primary" href="#education" data-i18n="hero.cta1">Open the incident report</a>
-          <a class="btn btn--ghost" href="#contact" data-i18n="hero.cta2">Open a ticket</a>
+          <a class="pill pill--orange" href="#projects"><span data-i18n="hero.cta1">See my work</span> <span aria-hidden="true">→</span></a>
+          <a class="pill pill--line" href="#about"><span class="dot" aria-hidden="true">▶</span><span data-i18n="hero.cta2">About me</span></a>
         </div>
+        <dl class="stats js-stats"></dl>
       </div>
-
-      <div class="hero__side">
-        <div class="terminal" role="img" aria-labelledby="terminal-alt">
-          <div class="terminal__bar" aria-hidden="true"><i></i><i></i><i></i><span>nurik@soc:~</span></div>
-          <pre class="terminal__body" aria-hidden="true"></pre>
-          <p id="terminal-alt" class="visually-hidden"></p>
-        </div>
-
-        <div class="status" aria-labelledby="status-title">
-          <h2 id="status-title" class="status__title" data-i18n="status.title">Live status</h2>
-          <dl>
-            <div><dt data-i18n="status.time">Almaty time</dt><dd class="js-clock">--:--</dd></div>
-            <div><dt data-i18n="status.doing">Probably</dt><dd class="js-doing">…</dd></div>
-            <div><dt data-i18n="status.sleep">Sleep debt</dt><dd data-i18n="status.sleepValue">404</dd></div>
-          </dl>
-          <div class="coffee">
-            <span id="coffee-label" data-i18n="status.coffee">Coffee level</span>
-            <div class="meter" role="meter" aria-labelledby="coffee-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="73">
-              <div class="meter__fill"></div>
-            </div>
-            <button type="button" class="btn btn--small js-refill" data-i18n="status.refill">Refill ☕</button>
-          </div>
-        </div>
-      </div>
+      <p class="pager" aria-hidden="true"><b>01</b><span></span>05</p>
     </section>
 
-    <!-- EDUCATION + WORK -->
-    <section id="education" class="card-section" aria-labelledby="education-title">
-      <header class="sec-head">
-        <span class="sev sev--info">INFO</span><span class="sec-id">EDU-001</span>
-        <h2 id="education-title" data-i18n="sections.education.title">Education & work</h2>
-        <p class="sec-sub" data-i18n="sections.education.sub"></p>
-      </header>
-      <div class="grid grid--2 js-education"></div>
-      <article class="card card--work">
-        <h3 data-i18n="work.title">SOC analyst</h3>
-        <p class="card__meta" data-i18n="work.meta"></p>
-        <p data-i18n="work.text"></p>
-        <p class="cycle-label" id="cycle-label" data-i18n="work.cycleLabel">My shift cycle</p>
-        <ol class="cycle" aria-labelledby="cycle-label">
-          <li class="cycle__day"><span aria-hidden="true">☀️</span><span data-i18n="work.day">Day</span></li>
-          <li class="cycle__night"><span aria-hidden="true">🌙</span><span data-i18n="work.night">Night</span></li>
-          <li class="cycle__off"><span aria-hidden="true">😴</span><span data-i18n="work.off">Day off</span></li>
-          <li class="cycle__off"><span aria-hidden="true">🎮</span><span data-i18n="work.off">Day off</span></li>
-        </ol>
-      </article>
-    </section>
+    <div class="marquee" aria-hidden="true"><div class="marquee__track js-marquee"></div></div>
 
-    <!-- COURSES -->
-    <section id="learning" class="card-section" aria-labelledby="learning-title">
-      <header class="sec-head">
-        <span class="sev sev--log">LOG</span><span class="sec-id">LRN-002</span>
-        <h2 id="learning-title" data-i18n="sections.learning.title">Courses</h2>
-        <p class="sec-sub" data-i18n="sections.learning.sub"></p>
-      </header>
-      <div class="grid grid--2 js-learning"></div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="card-section" aria-labelledby="projects-title">
-      <header class="sec-head">
-        <span class="sev sev--high">HIGH</span><span class="sec-id">PRJ-003</span>
-        <h2 id="projects-title" data-i18n="sections.projects.title">Projects</h2>
-        <p class="sec-sub" data-i18n="sections.projects.sub"></p>
-      </header>
-      <div class="grid grid--3 js-projects"></div>
-    </section>
-
-    <!-- LIFE -->
-    <section id="life" class="card-section" aria-labelledby="life-title">
-      <header class="sec-head">
-        <span class="sev sev--low">LOW</span><span class="sec-id">LIF-004</span>
-        <h2 id="life-title" data-i18n="sections.life.title">Beyond class</h2>
-        <p class="sec-sub" data-i18n="sections.life.sub"></p>
-      </header>
-      <div class="grid grid--2">
-        <article class="card">
-          <h3 data-i18n="life.achTitle">Activities & achievements</h3>
-          <ul class="checklist js-achievements"></ul>
+    <!-- 02 ABOUT -->
+    <section id="about" class="sec" aria-labelledby="about-title">
+      <p class="label"><span>(02)</span> <span data-i18n="about.label">About</span></p>
+      <h2 id="about-title" class="statement" data-i18n-title="about.title"></h2>
+      <div class="about-grid">
+        <article class="tile tile--paper reveal">
+          <p class="tile__big" data-i18n="about.kbtu.title">KBTU</p>
+          <p class="tile__meta" data-i18n="about.kbtu.meta"></p>
+          <p data-i18n="about.kbtu.text"></p>
         </article>
-        <article class="card">
-          <h3 data-i18n="life.hobTitle">Hobbies</h3>
-          <ul class="checklist checklist--fun js-hobbies"></ul>
+        <article class="tile tile--paper reveal">
+          <p class="tile__big tile__big--sm" data-i18n="about.school.title">School</p>
+          <p class="tile__meta" data-i18n="about.school.meta"></p>
+          <p data-i18n="about.school.text"></p>
+        </article>
+        <article class="tile tile--ink tile--wide reveal">
+          <h3 class="tile__h" data-i18n="about.work.title">SOC analyst</h3>
+          <p class="tile__meta" data-i18n="about.work.meta"></p>
+          <p data-i18n="about.work.text"></p>
+          <p class="cycle__label" id="cycle-label" data-i18n="about.work.cycleLabel">Shift cycle</p>
+          <ol class="cycle" aria-labelledby="cycle-label">
+            <li class="cycle__day"><b>08–20</b><span data-i18n="about.work.day">Day</span></li>
+            <li class="cycle__night"><b>20–08</b><span data-i18n="about.work.night">Night</span></li>
+            <li class="cycle__off"><b>zzz</b><span data-i18n="about.work.off">Off</span></li>
+            <li class="cycle__off"><b>zzz</b><span data-i18n="about.work.off">Off</span></li>
+          </ol>
         </article>
       </div>
     </section>
 
-    <!-- PLANS -->
-    <section id="plans" class="card-section" aria-labelledby="plans-title">
-      <header class="sec-head">
-        <span class="sev sev--pending">PENDING</span><span class="sec-id">PLN-005</span>
-        <h2 id="plans-title" data-i18n="sections.plans.title">Plans</h2>
-        <p class="sec-sub" data-i18n="sections.plans.sub"></p>
-      </header>
-      <ol class="timeline js-plans"></ol>
+    <!-- 03 PROJECTS -->
+    <section id="projects" class="sec" aria-labelledby="projects-title">
+      <div class="sec__head">
+        <p class="label"><span>(03)</span> <span data-i18n="projects.label">Projects</span></p>
+        <h2 id="projects-title" class="big-title" data-i18n-title="projects.title"></h2>
+      </div>
+      <div class="projects js-projects"></div>
+    </section>
+
+    <!-- 04 LIFE -->
+    <section id="life" class="sec sec--ink" aria-labelledby="life-title">
+      <div class="sec__head">
+        <p class="label"><span>(04)</span> <span data-i18n="life.label">Beyond class</span></p>
+        <h2 id="life-title" class="big-title" data-i18n-title="life.title"></h2>
+      </div>
+      <ul class="ach js-ach"></ul>
+      <h3 class="hob__title" data-i18n="life.hobTitle">Things I'm into</h3>
+      <ul class="stickers js-hobbies"></ul>
+    </section>
+
+    <!-- 05 PLANS -->
+    <section id="plans" class="sec plans" aria-labelledby="plans-title">
+      <div>
+        <p class="label"><span>(05)</span> <span data-i18n="plans.label">Plans</span></p>
+        <h2 id="plans-title" class="big-title big-title--stack" data-i18n-title="plans.title"></h2>
+      </div>
+      <ol class="steps js-steps"></ol>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="card-section" aria-labelledby="contact-title">
-      <header class="sec-head">
-        <span class="sev sev--open">OPEN</span><span class="sec-id">CNT-006</span>
-        <h2 id="contact-title" data-i18n="sections.contact.title">Contact</h2>
-        <p class="sec-sub" data-i18n="sections.contact.sub"></p>
-      </header>
-      <div class="grid grid--2">
-        <article class="card">
-          <p data-i18n="contact.note"></p>
-          <ul class="links js-links"></ul>
-        </article>
-        <article class="card card--privacy">
-          <h3 data-i18n="contact.privacyTitle">Privacy</h3>
+    <section id="contact" class="sec" aria-labelledby="contact-title">
+      <div class="cta-bar reveal">
+        <p class="label label--light"><span>(✶)</span> <span data-i18n="contact.label">Contact</span></p>
+        <h2 id="contact-title" class="cta-bar__title" data-i18n-title="contact.title"></h2>
+        <ul class="cta-bar__links js-links"></ul>
+      </div>
+      <div class="contact-notes">
+        <p data-i18n="contact.note"></p>
+        <div>
+          <h3 class="small-h" data-i18n="contact.privacyTitle">Privacy</h3>
           <p data-i18n="contact.privacy"></p>
-        </article>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>© 2026 Timuruly Nurmukhamed · <span data-i18n="footer.made"></span></p>
-    <p class="footer__hint" data-i18n="footer.hint"></p>
-    <a href="#top" class="footer__top" data-i18n="ui.backToTop">Back to top</a>
+  <footer class="foot">
+    <p class="foot__word" aria-hidden="true">NURIK<span>.</span></p>
+    <div class="foot__row">
+      <p>© 2026 Timuruly Nurmukhamed · <span data-i18n="footer.made"></span></p>
+      <p class="foot__hint" data-i18n="footer.hint"></p>
+      <a href="#top" data-i18n="ui.backToTop">Back to top</a>
+    </div>
   </footer>
 
   <div class="toast" role="status" aria-live="polite"></div>
