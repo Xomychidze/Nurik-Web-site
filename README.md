@@ -52,3 +52,12 @@ Alternative (Apache / InfinityFree): upload the contents of `site/` to `htdocs/`
 
 Code: MIT (see `LICENSE`). Text content and personal information © 2026 Timuruly Nurmukhamed. All rights reserved.
 Fonts: Oswald, Inter, Cormorant Garamond (SIL OFL 1.1, via Fontsource). No other third-party code or images.
+
+## Tests
+
+```bash
+cd site && python3 -m http.server 8765 &    # serve locally
+python3 tests/e2e.py                         # 11 end-to-end checks -> tests/evidence/results.json + screenshots
+node tests/check-i18n.mjs                    # same keys in kk/ru/en
+```
+Automated audits used: axe-core 4 (WCAG 2.1 AA), html-validate, Lighthouse (mobile + desktop). Results are in `tests/evidence/`.

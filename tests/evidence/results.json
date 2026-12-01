@@ -1,0 +1,79 @@
+[
+ {
+  "id": "T-01",
+  "ac": "AC-01",
+  "name": "Language switch from any section",
+  "result": "PASS",
+  "detail": "kk/ru/en: lang, title, nav and meta changed; max drift of the current section after a switch = 1px"
+ },
+ {
+  "id": "T-02",
+  "ac": "AC-02",
+  "name": "Language persists (URL + localStorage)",
+  "result": "PASS",
+  "detail": "url=/?lang=ru ; plain reload -> ru"
+ },
+ {
+  "id": "T-03",
+  "ac": "AC-03",
+  "name": "Education & work content present",
+  "result": "PASS",
+  "detail": "missing: none"
+ },
+ {
+  "id": "T-04",
+  "ac": "AC-04",
+  "name": "Mobile menu opens, closes on link, scrolls",
+  "result": "PASS",
+  "detail": "open=True closed=True atSection=True"
+ },
+ {
+  "id": "T-05",
+  "ac": "AC-05",
+  "name": "No horizontal scroll 360–1920 px, 3 languages",
+  "result": "PASS",
+  "detail": "18 combinations; overflow: none"
+ },
+ {
+  "id": "T-06",
+  "ac": "AC-06",
+  "name": "Skip link first; visible focus on every tab stop",
+  "result": "PASS",
+  "detail": "first=skip-link; 16 further tab stops, without outline: none"
+ },
+ {
+  "id": "T-07",
+  "ac": "AC-07",
+  "name": "Reduced motion disables animations",
+  "result": "PASS",
+  "detail": "marquee/hero animation = ['none', 'none']"
+ },
+ {
+  "id": "T-08",
+  "ac": "AC-08",
+  "name": "External links safe; no phone/email/ID on page",
+  "result": "PASS",
+  "detail": "2 external links with noopener; PII matches: none"
+ },
+ {
+  "id": "T-10",
+  "ac": "AC-10",
+  "name": "Animations run when motion allowed",
+  "result": "PASS",
+  "detail": "animations=['marquee', 'rise']; revealed plan steps=3"
+ },
+ {
+  "id": "T-11",
+  "ac": "AC-11",
+  "name": "Konami easter egg toast in current language",
+  "result": "PASS",
+  "detail": "Найдена уязвимость: вы знаете код Konami. Баунти: 1 кофе ☕"
+ },
+ {
+  "id": "T-15",
+  "ac": "NFR-03",
+  "name": "UTF-8 + Kazakh glyphs covered by loaded fonts",
+  "result": "PASS",
+  "detail": "loaded faces=15; Kazakh glyph check=True; charset=UTF-8"
+ }
+]
