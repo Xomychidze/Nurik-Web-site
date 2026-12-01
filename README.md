@@ -1,4 +1,4 @@
-# nurik.soc: personal website (TSIS #01, Software Engineering, KBTU)
+# Nurik®: personal website (TSIS #01, Software Engineering, KBTU)
 
 A personal website about Nurik (Timuruly Nurmukhamed): a KBTU Information Systems student, SOC analyst and future web pentester.
 Design: an editorial streetwear poster. Giant condensed type, cream paper with ink and hot orange, sticker labels, and dry jokes ("Sleep: 404 not found").
@@ -56,8 +56,8 @@ Fonts: Oswald, Inter, Cormorant Garamond (SIL OFL 1.1, via Fontsource). No other
 ## Tests
 
 ```bash
-cd site && python3 -m http.server 8765 &    # serve locally
-python3 tests/e2e.py                         # 11 end-to-end checks -> tests/evidence/results.json + screenshots
+pip install playwright  # Chrome at /usr/bin/google-chrome or set CHROME=
+python3 tests/e2e.py                         # 15 end-to-end checks (starts its own server) -> tests/evidence/
 node tests/check-i18n.mjs                    # same keys in kk/ru/en
 ```
 Automated audits used: axe-core 4 (WCAG 2.1 AA), html-validate, Lighthouse (mobile + desktop). Results are in `tests/evidence/`.

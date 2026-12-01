@@ -4,9 +4,11 @@
 ```
 / (index.html, ?lang=kk|ru|en)
 ├── (hero)       giant title, intro, stats, art
-├── #about       statement, KBTU, high school, SOC analyst role + shift cycle
-├── #projects    KazKor Check, banking system, this site
-├── #life        achievements + hobbies
+├── #about       statement + tiles: KBTU, School No. 12, Outpeer
+├── #experience  KMF (now, shift cycle), Koz AI, Freedom Pay
+├── #projects    Outpeer course: Crime Recognition, Emotion Recognition, Movie Recommender;
+│                games: Unity platformer, Unity 3D shooter
+├── #life        6 achievement tiles + hobby stickers
 ├── #plans       timeline
 └── #contact     links + privacy statement
 /404.html        trilingual error page
@@ -16,21 +18,25 @@
 ```
 DESKTOP (≥1100px)                               MOBILE (≤620px)
 +------------------------------------------+    +----------------------+
-| NURIK®   About Projects Life Plans Contact |    | NURIK® [ҚАЗ|РУС|ENG][≡]|
+| NURIK®  About Experience Projects Life ... |    | NURIK® [ҚАЗ|РУС|ENG][≡]|
 |                   [ҚАЗ|РУС|ENG] (Say hi ↗) |    | ■ eyebrow            |
 | ■ eyebrow               |   ( sun+moon    |    | STUDENT              |
 | STUDENT                 |     + ribbon )  |    | BY DAY.  (outline)   |
 | BY DAY.   (outline)     |  [sticker]      |    | ANALYST              |
 | ANALYST                 | (rotating badge)|    | BY NIGHT.            |
 | BY NIGHT.               |                 |    |   ( art )            |
-| intro  [See work][About]|            01|05 |    | intro, buttons       |
+| intro  [See work][About]|            01|06 |    | intro, buttons       |
 | 3rd | 12h | ∞   (stats)                    |    | stats 3 cols         |
 |==== black marquee: SOC ANALYST ✶ ... =====|    |== marquee ==         |
 | (02) big statement with *italic* word      |    | statement            |
-| [KBTU] [School] [SOC analyst + shifts    ] |    | tiles stacked        |
-| BIG TITLE *italic*               (03) label|    | title                |
-| [poster 01] [poster 02] [poster 03]        |    | poster 16:11 + text  |
-| ███ black band: 4 colour tiles + stickers  |    | tiles 2x2, stickers  |
+| [KBTU]      [School No. 12]     [Outpeer]  |    | tiles stacked        |
+| WHERE I'VE *worked.*             (03) label|    | title                |
+| date | KMF ● now   | text + shift cycle    |    | job rows stacked     |
+| date | KOZ AI      | text                  |    |                      |
+| BIG TITLE *italic*               (04) label|    | title                |
+| — Outpeer: [poster][poster][poster]        |    | posters 16:11 + text |
+| — Games:   [poster 16:9]  [poster 16:9]    |    |                      |
+| ███ black band: 6 colour tiles + stickers  |    | tiles 2 cols, stickers|
 | PLAN title *italic* | 01 / 02 / 03 rows    |    | title, rows          |
 | [ black rounded CTA bar + pill links ✶ ]  |    | CTA, full-width pills|
 |            N U R I K .   (giant)           |    | NURIK.               |
@@ -48,7 +54,7 @@ A static client-side site with no backend and no build step. Three layers are ke
 | Behaviour | `assets/js/app.js` | i18n engine, renderers, mobile menu, scroll reveal, easter egg |
 | Server config | `vercel.json` (Vercel), `.htaccess` (Apache) | Security headers, CSP; HTTPS and 404 handled by the host |
 
-**Language switching.** On load, `pickInitialLang()` checks `?lang=`, then localStorage, then the browser language, and falls back to `en`. `setLang()` sets `<html lang>`, the title and meta tags, fills every `[data-i18n]` node, re-renders the lists, updates `?lang=` with `history.replaceState`, and saves the choice. There is no page reload, so the scroll position stays.
+**Language switching.** On load, `pickInitialLang()` checks `?lang=`, then localStorage, then the browser language, and falls back to `en`. `setLang()` sets `<html lang>`, the title and meta tags, fills every `[data-i18n]` node, re-renders the lists, updates `?lang=` with `history.replaceState`, and saves the choice. There is no page reload. Before re-rendering, the click handler remembers which section is at the top of the screen and scrolls it back to the same offset afterwards, because texts have different lengths in each language.
 
 **Storage.** Only the `localStorage` key `lang` is used, wrapped in try/catch so private mode still works. No cookies and no server storage.
 
@@ -109,10 +115,12 @@ classDiagram
     +render(t)
     +toast(msg)
   }
-  class StyleCss { +tokens +poster style +breakpoints }
-  class Htaccess { +HTTPS redirect +CSP +headers +ErrorDocument }
+  class StyleCss { +tokens +poster style +breakpoints +fonts.css }
+  class VercelJson { +HSTS +CSP +X-Frame-Options +nosniff +cache }
+  class Htaccess { +same headers for Apache +HTTPS redirect +ErrorDocument }
   AppJs --> ContentJs : reads
   AppJs --> IndexHtml : updates DOM
   StyleCss --> IndexHtml : styles
-  Htaccess --> IndexHtml : serves with headers
+  VercelJson --> IndexHtml : headers on Vercel (deployed)
+  Htaccess ..> IndexHtml : headers on Apache (fallback)
 ```

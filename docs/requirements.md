@@ -63,7 +63,7 @@
 | Must | FR-01..FR-09, NFR-01..05 (core content, i18n, responsive, privacy, security headers) | 1 |
 | Must | Deployment to free hosting (Vercel) + HTTPS (AC-09) | 1 |
 | Should | FR-10 motion, FR-11 mobile menu polish, FR-12 404 | 2 |
-| Should | Tests T-01..T-18 + traceability, agentic review fixes | 2 |
+| Should | Tests T-01..T-15 (automated) + D-01..D-04 (deployed) + U-01 (user test), traceability, agentic review fixes | 2 |
 | Could | Easter eggs (Konami code, console message) | 2 |
 | Won't (now) | Login area, blog, 4th language | — |
 
@@ -74,4 +74,5 @@ Changes after each review checkpoint:
 - 2026-12-01 (owner review of v2): added Experience section (KMF, koz AI, Freedom, outsourcing), school and Outpeer tiles; projects replaced with game projects (GameHub, Forest Racing) and Outpeer work; Telegram link added.
 - 2026-12-01 (owner review of v3, dates from CV): experience filled (KMF, Koz AI, Freedom Pay with dates and results); projects = Outpeer AI Engineer course (Crime Recognition, Emotion Recognition, Movie Recommender) + Unity games from CV; outsourcing row and non-CV games removed; achievements: Senate Head of Education, ICPC 2024, CTF 2024.
 - 2026-12-01: hosting changed from InfinityFree to Vercel (teacher allowed any working host). Security headers moved from `.htaccess` to `vercel.json`; `.htaccess` kept for Apache hosts.
-- 2026-12-01 (agentic review + automated tests): contrast raised to WCAG AA, headings readable without JS, native language names for screen readers, canonical/hreflang URLs, language switch keeps the current section in place (T-01 drift 68 px → 1 px).
+- 2026-12-01 (first automated audit): axe-core found 16 colour-contrast failures (orange small text) → darker `--orange-text`; language buttons got native-language names for screen readers; canonical and absolute hreflang URLs; the reader is kept on the same section when switching language (drift 27 px → 0 px).
+- 2026-12-01 (agentic review R1–R11, see report T7): focus ring ink instead of orange (2.75:1 → 15.6:1), keyboard focus moves into the opened mobile menu, project titles h3 → h4, "now"/shift hours moved into content.js, toast live region fixed, HSTS added to both header configs, dead CSS removed, docs/design.md brought up to date.
