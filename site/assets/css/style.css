@@ -180,24 +180,42 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); outline
 /* ---------- about ---------- */
 .statement { font: 600 clamp(28px, 4.1vw, 58px)/1.08 var(--sans); letter-spacing: -.025em; max-width: 21em; text-wrap: balance; }
 .statement em { font-size: 1.14em; }
-.about-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: clamp(36px, 5vw, 64px); }
+.about-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: clamp(36px, 5vw, 64px); }
 .tile { border-radius: var(--r); padding: 26px; display: flex; flex-direction: column; gap: 10px; }
 .tile--paper { border: 1.5px solid var(--ink); background: var(--cream); }
 .tile--ink { background: var(--ink); color: var(--cream); }
-.tile--wide { grid-column: span 2; }
+.tile--teal { background: var(--teal); }
+.tile--teal .tile__meta { color: var(--ink); opacity: .75; }
 .tile__big { font: 700 clamp(56px, 6vw, 88px)/.9 var(--display); text-transform: uppercase; }
 .tile__big--sm { font-size: clamp(40px, 4vw, 60px); }
 .tile__h { font: 700 clamp(30px, 3vw, 42px)/1 var(--display); text-transform: uppercase; }
 .tile__meta { font-weight: 600; font-size: 14px; color: var(--orange); }
 .tile--paper .tile__meta { color: #c43a00; }
 .tile p:last-of-type { font-size: 16px; }
-.cycle__label { margin-top: auto; padding-top: 14px; font-size: 13px; font-weight: 600; opacity: .7; }
+.cycle-wrap { margin-top: 18px; max-width: 520px; }
+.cycle__label { margin-bottom: 8px; font-size: 13px; font-weight: 600; opacity: .7; }
 .cycle { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .cycle li { border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
 .cycle b { font: 700 22px/1 var(--display); }
 .cycle__day { background: var(--orange); color: var(--ink); }
 .cycle__night { background: var(--teal); color: var(--ink); }
-.cycle__off { border: 1.5px solid rgba(247, 242, 232, .35); }
+.cycle__off { border: 1.5px solid var(--ink); }
+
+/* ---------- experience ---------- */
+.jobs { border-top: 1.5px solid var(--ink); }
+.job {
+  display: grid; grid-template-columns: 180px minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px 32px;
+  padding: clamp(22px, 3vw, 34px) 0; border-bottom: 1px solid var(--line); align-items: start;
+  transition: background-color .2s;
+}
+.job:hover { background: var(--paper-2); }
+.job__when { font: 600 14px/1.4 var(--sans); color: var(--muted); padding-top: .5em; }
+.job__company { font: 700 clamp(44px, 6vw, 88px)/.9 var(--display); text-transform: uppercase; letter-spacing: -.01em; }
+.job__role { margin-top: 8px; font: 500 18px var(--display); text-transform: uppercase; color: #c43a00; }
+.job__body { font-size: 16px; color: var(--ink-2); padding-top: .4em; }
+.job--now .job__company::after { content: "● now"; margin-left: 14px; vertical-align: super; font: 600 13px var(--sans); color: var(--orange); letter-spacing: 0; text-transform: none; }
+html[lang="ru"] .job--now .job__company::after { content: "● сейчас"; }
+html[lang="kk"] .job--now .job__company::after { content: "● қазір"; }
 
 /* ---------- projects ---------- */
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -310,6 +328,8 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); outline
   .nav a:hover { background: none; color: var(--orange); }
   .top__right { margin-left: auto; }
   .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .job { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .job__when { grid-column: 1 / -1; padding: 0; }
   .ach { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ach__tile { min-height: 190px; }
 }
@@ -331,7 +351,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); outline
   .stats dd { font-size: 12.5px; }
   .about-grid, .projects, .contact-notes { grid-template-columns: minmax(0, 1fr); }
   .proj__poster { aspect-ratio: 16 / 11; }
-  .tile--wide { grid-column: auto; }
+  .job { grid-template-columns: minmax(0, 1fr); }
   .cycle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ach { gap: 10px; }
   .ach__tile { min-height: 160px; padding: 16px; }

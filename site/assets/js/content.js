@@ -19,7 +19,7 @@ window.SITE_CONTENT = {
       konami: "Vulnerability found: you know the Konami code. Bounty: 1 coffee ☕",
       noscript: "This site needs JavaScript to switch languages."
     },
-    nav: { about: "About", projects: "Projects", life: "Beyond class", plans: "Plans", contact: "Contact" },
+    nav: { about: "About", experience: "Experience", projects: "Projects", life: "Beyond class", plans: "Plans", contact: "Contact" },
     hero: {
       eyebrow: "Personal site · Almaty, KZ",
       lines: ["Student", "by day.", "Analyst", "by night."],
@@ -38,23 +38,29 @@ window.SITE_CONTENT = {
     about: {
       label: "About",
       title: { a: "I study Information Systems at KBTU, read logs for a living and break web apps", em: "for fun.", b: "" },
-      school: { title: "High school", meta: "TODO: school name · years", text: "TODO: one line about the school." },
+      school: { title: "School No. 12", meta: "Secondary school", text: "A regular schoolkid. The plot twist came later." },
       kbtu: { title: "KBTU", meta: "Almaty · 2024 — now", text: "Kazakh-British Technical University. Bachelor's in Information Systems, 3rd year. Security, software engineering and a lot of late-night labs." },
-      work: {
-        title: "SOC analyst at KMF",
-        meta: "Since August 2026",
-        text: "I monitor alerts, triage incidents and learn to tell real threats from noise.",
-        cycleLabel: "My shift cycle",
-        day: "Day", night: "Night", off: "Off"
-      }
+      outpeer: { title: "Outpeer", meta: "IT school · TODO: years", text: "Took IT courses here alongside university — and built my first projects." }
+    },
+    experience: {
+      label: "Experience",
+      title: { a: "Where I've", em: "worked.", b: "" },
+      cycleLabel: "My shift cycle",
+      day: "Day", night: "Night", off: "Off",
+      jobs: [
+        { company: "KMF", role: "SOC analyst", when: "Aug 2026 — now", text: "I monitor alerts, triage incidents and learn to tell real threats from noise. 12-hour shifts, day and night." },
+        { company: "koz AI", role: "TODO: role", when: "TODO: dates", text: "I was on the team here — a short but useful chapter." },
+        { company: "Freedom", role: "TODO: role", when: "TODO: dates", text: "Data work: SQL queries and dashboards." },
+        { company: "Outsourcing", role: "TODO: role", when: "TODO: dates", text: "Data and analytics tasks for clients." }
+      ]
     },
     projects: {
       label: "Projects",
       title: { a: "Things I've", em: "built.", b: "" },
       items: [
-        { title: "KazKor Check", sticker: "Semifinal", tags: ["Angular", "MVP", "Hackathon"], text: "Hackathon MVP (Nunchi, AKNC) that checks deals on Korean cosmetics: a free check for buyers and a paid deal check for sellers. I built the MVP frontend." },
-        { title: "Student bank", sticker: "Team lead", tags: ["Team lead", "Backend"], text: "I lead a student team building a banking system: planning, splitting the work and keeping everyone moving." },
-        { title: "This website", sticker: "You are here", tags: ["HTML", "CSS", "JavaScript", "AI-assisted"], text: "Vibe-coded with an AI assistant, then reviewed, tested and deployed by me. Three languages, zero trackers." }
+        { title: "GameHub", glyph: "GG", sticker: "Full-stack", tags: ["Django REST", "Angular 19", "JWT"], text: "A full-stack game store: Django REST API and an Angular 19 frontend, with sign-up and JWT login, a game catalogue by genre and an admin panel." },
+        { title: "Forest Racing", glyph: "VS", sticker: "2 players", tags: ["HTML5 Canvas", "JavaScript", "AI-assisted"], text: "Top-down racing for two on one phone: split screen, four zones from a sunny forest to snowy mountains, power-ups and a garage with six cars." },
+        { title: "TODO: Outpeer project", glyph: "OP", sticker: "Outpeer", tags: ["TODO"], text: "TODO: what it is and what I built." }
       ]
     },
     life: {
@@ -105,7 +111,7 @@ window.SITE_CONTENT = {
       konami: "Найдена уязвимость: вы знаете код Konami. Баунти: 1 кофе ☕",
       noscript: "Для переключения языков сайту нужен JavaScript."
     },
-    nav: { about: "Обо мне", projects: "Проекты", life: "Вне пар", plans: "Планы", contact: "Контакты" },
+    nav: { about: "Обо мне", experience: "Опыт", projects: "Проекты", life: "Вне пар", plans: "Планы", contact: "Контакты" },
     hero: {
       eyebrow: "Личный сайт · Алматы, KZ",
       lines: ["Студент", "днём.", "Аналитик", "ночью."],
@@ -124,23 +130,29 @@ window.SITE_CONTENT = {
     about: {
       label: "Обо мне",
       title: { a: "Учусь на Information Systems в КБТУ, читаю логи за зарплату и ломаю веб-приложения", em: "ради интереса.", b: "" },
-      school: { title: "Школа", meta: "TODO: название школы · годы", text: "TODO: одна строка о школе." },
+      school: { title: "Школа № 12", meta: "Средняя школа", text: "Обычный школьник. Сюжетный поворот случился позже." },
       kbtu: { title: "КБТУ", meta: "Алматы · 2024 — сейчас", text: "Казахстанско-Британский технический университет. Бакалавриат, Information Systems, 3 курс. Безопасность, разработка ПО и очень много ночных лаб." },
-      work: {
-        title: "SOC-аналитик в KMF",
-        meta: "С августа 2026",
-        text: "Мониторю алерты, разбираю инциденты и учусь отличать настоящие угрозы от шума.",
-        cycleLabel: "Мой график смен",
-        day: "День", night: "Ночь", off: "Выходной"
-      }
+      outpeer: { title: "Outpeer", meta: "IT-школа · TODO: годы", text: "Проходил IT-курсы параллельно с университетом — и сделал тут первые проекты." }
+    },
+    experience: {
+      label: "Опыт",
+      title: { a: "Где я", em: "работал.", b: "" },
+      cycleLabel: "Мой график смен",
+      day: "День", night: "Ночь", off: "Выходной",
+      jobs: [
+        { company: "KMF", role: "SOC-аналитик", when: "Авг 2026 — сейчас", text: "Мониторю алерты, разбираю инциденты и учусь отличать настоящие угрозы от шума. Смены по 12 часов, днём и ночью." },
+        { company: "koz AI", role: "TODO: роль", when: "TODO: даты", text: "Был в команде — короткая, но полезная глава." },
+        { company: "Freedom", role: "TODO: роль", when: "TODO: даты", text: "Работа с данными: SQL-запросы и дашборды." },
+        { company: "Аутсорс", role: "TODO: роль", when: "TODO: даты", text: "Задачи по данным и аналитике для клиентов." }
+      ]
     },
     projects: {
       label: "Проекты",
       title: { a: "Что я", em: "сделал.", b: "" },
       items: [
-        { title: "KazKor Check", sticker: "Полуфинал", tags: ["Angular", "MVP", "Хакатон"], text: "MVP для хакатона Nunchi (АКНЦ): проверка сделок с корейской косметикой — бесплатная проверка для покупателей и платная для продавцов. Я делал фронтенд MVP." },
-        { title: "Студ. банк", sticker: "Тимлид", tags: ["Тимлид", "Backend"], text: "Руковожу студенческой командой, которая делает банковскую систему: планирование, распределение задач и чтобы все двигались." },
-        { title: "Этот сайт", sticker: "Вы здесь", tags: ["HTML", "CSS", "JavaScript", "С помощью ИИ"], text: "Сделан вайб-кодингом с ИИ-ассистентом, затем проверен, протестирован и задеплоен мной. Три языка, ноль трекеров." }
+        { title: "GameHub", glyph: "GG", sticker: "Full-stack", tags: ["Django REST", "Angular 19", "JWT"], text: "Магазин игр full-stack: API на Django REST и фронтенд на Angular 19, регистрация и вход по JWT, каталог игр по жанрам и админка." },
+        { title: "Лесные гонки", glyph: "VS", sticker: "2 игрока", tags: ["HTML5 Canvas", "JavaScript", "С помощью ИИ"], text: "Гонки с видом сверху для двоих на одном телефоне: экран пополам, четыре зоны от солнечного леса до снежных гор, бонусы и гараж на шесть машин." },
+        { title: "TODO: проект Outpeer", glyph: "OP", sticker: "Outpeer", tags: ["TODO"], text: "TODO: что это и что я сделал." }
       ]
     },
     life: {
@@ -191,7 +203,7 @@ window.SITE_CONTENT = {
       konami: "Осалдық табылды: сіз Konami кодын білесіз. Баунти: 1 кофе ☕",
       noscript: "Тілді ауыстыру үшін сайтқа JavaScript қажет."
     },
-    nav: { about: "Мен туралы", projects: "Жобалар", life: "Сабақтан тыс", plans: "Жоспарлар", contact: "Байланыс" },
+    nav: { about: "Мен туралы", experience: "Тәжірибе", projects: "Жобалар", life: "Сабақтан тыс", plans: "Жоспарлар", contact: "Байланыс" },
     hero: {
       eyebrow: "Жеке сайт · Алматы, KZ",
       lines: ["Күндіз", "студент.", "Түнде", "аналитик."],
@@ -210,23 +222,29 @@ window.SITE_CONTENT = {
     about: {
       label: "Мен туралы",
       title: { a: "ҚБТУ-да Information Systems оқимын, жалақы үшін логтарды оқимын және веб-қосымшаларды", em: "қызық үшін", b: "бұзамын." },
-      school: { title: "Мектеп", meta: "TODO: мектеп атауы · жылдар", text: "TODO: мектеп туралы бір жол." },
+      school: { title: "№12 мектеп", meta: "Орта мектеп", text: "Қарапайым оқушы. Сюжеттің бұрылысы кейін болды." },
       kbtu: { title: "ҚБТУ", meta: "Алматы · 2024 — қазір", text: "Қазақстан-Британ техникалық университеті. Бакалавриат, Information Systems, 3-курс. Қауіпсіздік, бағдарламалық жасақтама және түнгі зертханалық жұмыстар өте көп." },
-      work: {
-        title: "KMF-тегі SOC-талдаушы",
-        meta: "2026 жылдың тамызынан бері",
-        text: "Алерттерді бақылаймын, инциденттерді талдаймын және нағыз қауіпті шуылдан ажыратуды үйренемін.",
-        cycleLabel: "Менің ауысым кестем",
-        day: "Күндіз", night: "Түн", off: "Демалыс"
-      }
+      outpeer: { title: "Outpeer", meta: "IT-мектеп · TODO: жылдар", text: "Университетпен қатар IT-курстардан өттім — алғашқы жобаларымды осында жасадым." }
+    },
+    experience: {
+      label: "Тәжірибе",
+      title: { a: "Қайда", em: "жұмыс істедім.", b: "" },
+      cycleLabel: "Менің ауысым кестем",
+      day: "Күндіз", night: "Түн", off: "Демалыс",
+      jobs: [
+        { company: "KMF", role: "SOC-талдаушы", when: "2026 ж. тамыз — қазір", text: "Алерттерді бақылаймын, инциденттерді талдаймын және нағыз қауіпті шуылдан ажыратуды үйренемін. 12 сағаттық ауысымдар, күндіз де, түнде де." },
+        { company: "koz AI", role: "TODO: рөл", when: "TODO: мерзім", text: "Командада болдым — қысқа, бірақ пайдалы тарау." },
+        { company: "Freedom", role: "TODO: рөл", when: "TODO: мерзім", text: "Деректермен жұмыс: SQL-сұраулар және дашбордтар." },
+        { company: "Аутсорс", role: "TODO: рөл", when: "TODO: мерзім", text: "Клиенттерге арналған деректер мен аналитика тапсырмалары." }
+      ]
     },
     projects: {
       label: "Жобалар",
       title: { a: "Мен", em: "жасағандар.", b: "" },
       items: [
-        { title: "KazKor Check", sticker: "Жартылай финал", tags: ["Angular", "MVP", "Хакатон"], text: "Nunchi хакатонына (АКНЦ) арналған MVP: корей косметикасы бойынша мәмілелерді тексеру — сатып алушыларға тегін, сатушыларға ақылы тексеру. MVP фронтендін мен жасадым." },
-        { title: "Студ. банк", sticker: "Тимлид", tags: ["Тимлид", "Backend"], text: "Банк жүйесін жасап жатқан студенттік команданы басқарамын: жоспарлау, тапсырмаларды бөлу және жұмыстың тоқтамауын қадағалау." },
-        { title: "Осы сайт", sticker: "Сіз осындасыз", tags: ["HTML", "CSS", "JavaScript", "ЖИ көмегімен"], text: "ЖИ-ассистентпен vibe coding арқылы жасалды, содан кейін өзім тексеріп, тестілеп, жарияладым. Үш тіл, бірде-бір трекер жоқ." }
+        { title: "GameHub", glyph: "GG", sticker: "Full-stack", tags: ["Django REST", "Angular 19", "JWT"], text: "Full-stack ойын дүкені: Django REST API және Angular 19 фронтенді, тіркелу және JWT арқылы кіру, жанрлар бойынша ойын каталогы және әкімші панелі." },
+        { title: "Орман жарысы", glyph: "VS", sticker: "2 ойыншы", tags: ["HTML5 Canvas", "JavaScript", "ЖИ көмегімен"], text: "Бір телефонда екі адамға арналған жоғарыдан көрінетін жарыс: экран екіге бөлінген, күнді орманнан қарлы тауларға дейін төрт аймақ, бонустар және алты көлігі бар гараж." },
+        { title: "TODO: Outpeer жобасы", glyph: "OP", sticker: "Outpeer", tags: ["TODO"], text: "TODO: бұл не және мен не жасадым." }
       ]
     },
     life: {
@@ -267,7 +285,7 @@ window.SITE_CONTENT = {
 /* Language-independent settings. */
 window.SITE_LINKS = [
   { label: "GitHub", handle: "@Xomychidze", url: "https://github.com/Xomychidze" },
-  { label: "Telegram", handle: "TODO: channel", url: "" }
+  { label: "Telegram", handle: "@whitehord", url: "https://t.me/whitehord" }
 ];
 /* Put a cut-out portrait (transparent PNG/WebP) in assets/img/ and set the path here, e.g. "assets/img/portrait.webp". Empty = abstract art only. */
 window.SITE_PORTRAIT = "";

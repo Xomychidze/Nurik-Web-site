@@ -3,7 +3,7 @@
 ## Audience, goals, scope
 - **Audience:** SE course teacher and classmates; potential employers and internship leads (SOC / pentest); club members (Web3 Club KBTU).
 - **User goals:** quickly understand who Nurik is, what he studies, what he has built, and how to reach him, in their own language and on any device.
-- **Scope:** a single-page static website with 6 sections (home, about: education & work, projects, beyond class, plans, contact) and three languages.
+- **Scope:** a single-page static website with 7 sections (home, about: KBTU / school / Outpeer, experience, projects, beyond class, plans, contact) and three languages.
 - **Constraints:** InfinityFree free plan (static files + Apache, `mail()` disabled, occasional anti-bot JS challenge); no purchased hosting, domain or subscriptions; deadline 06.12.2026.
 - **Exclusions:** authentication and private areas (not needed, so there is no fake login page), contact forms, blog/CMS, analytics.
 - **Risks:** R1 oversharing personal data → privacy classification (T2); R2 wrong Kazakh translation → manual review by the owner; R3 InfinityFree downtime or challenge page → keep a source backup in the repo and a zip; R4 AI-fabricated claims → every claim is checked by the owner, and unknown facts are marked `TODO`.
@@ -14,7 +14,7 @@
 | FR-01 | The home section shows a short introduction and a visible language selector. |
 | FR-02 | The visitor can switch between kk / ru / en from the header on every screen, without reloading or losing position. |
 | FR-03 | The chosen language is reflected in the URL (`?lang=`) and remembered for the next visit. |
-| FR-04 | The education section shows KBTU, the major (Information Systems) and the previous high school. |
+| FR-04 | The about section shows KBTU, the major (Information Systems), the previous school and Outpeer IT courses. The experience section lists jobs (company, role, dates) with the current one marked. |
 | FR-05 | The home section shows a short stats strip (year of study, shift length) and links to the projects and about sections. |
 | FR-06 | The projects section shows projects with tech tags; external links appear only when safe to publish. |
 | FR-07 | The "Beyond class" section lists hobbies, achievements and extracurricular activities. |
@@ -71,3 +71,4 @@
 Changes after each checkpoint: _record here after each supervision (date, what the teacher said, what changed)._
 
 - 2026-12-01 (owner review of v1): v1 ("SOC console" neon theme) looked too generic and AI-made → redesigned as an editorial streetwear poster (cream/ink/orange/teal, condensed display type). Courses section removed at the owner's request; day/night theme toggle dropped (FR-10 and AC-10/11 rewritten).
+- 2026-12-01 (owner review of v2): added Experience section (KMF, koz AI, Freedom, outsourcing), school and Outpeer tiles; projects replaced with game projects (GameHub, Forest Racing) and Outpeer work; Telegram link added.

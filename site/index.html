@@ -25,6 +25,7 @@
     <nav id="site-nav" class="nav" aria-label="Main">
       <ul>
         <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
         <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
         <li><a href="#life" data-i18n="nav.life">Beyond class</a></li>
         <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
@@ -95,7 +96,7 @@
         </div>
         <dl class="stats js-stats"></dl>
       </div>
-      <p class="pager" aria-hidden="true"><b>01</b><span></span>05</p>
+      <p class="pager" aria-hidden="true"><b>01</b><span></span>06</p>
     </section>
 
     <div class="marquee" aria-hidden="true"><div class="marquee__track js-marquee"></div></div>
@@ -115,34 +116,36 @@
           <p class="tile__meta" data-i18n="about.school.meta"></p>
           <p data-i18n="about.school.text"></p>
         </article>
-        <article class="tile tile--ink tile--wide reveal">
-          <h3 class="tile__h" data-i18n="about.work.title">SOC analyst</h3>
-          <p class="tile__meta" data-i18n="about.work.meta"></p>
-          <p data-i18n="about.work.text"></p>
-          <p class="cycle__label" id="cycle-label" data-i18n="about.work.cycleLabel">Shift cycle</p>
-          <ol class="cycle" aria-labelledby="cycle-label">
-            <li class="cycle__day"><b>08–20</b><span data-i18n="about.work.day">Day</span></li>
-            <li class="cycle__night"><b>20–08</b><span data-i18n="about.work.night">Night</span></li>
-            <li class="cycle__off"><b>zzz</b><span data-i18n="about.work.off">Off</span></li>
-            <li class="cycle__off"><b>zzz</b><span data-i18n="about.work.off">Off</span></li>
-          </ol>
+        <article class="tile tile--teal reveal">
+          <p class="tile__big tile__big--sm" data-i18n="about.outpeer.title">Outpeer</p>
+          <p class="tile__meta" data-i18n="about.outpeer.meta"></p>
+          <p data-i18n="about.outpeer.text"></p>
         </article>
       </div>
     </section>
 
-    <!-- 03 PROJECTS -->
+    <!-- 03 EXPERIENCE -->
+    <section id="experience" class="sec" aria-labelledby="exp-title">
+      <div class="sec__head">
+        <p class="label"><span>(03)</span> <span data-i18n="experience.label">Experience</span></p>
+        <h2 id="exp-title" class="big-title" data-i18n-title="experience.title"></h2>
+      </div>
+      <ol class="jobs js-jobs"></ol>
+    </section>
+
+    <!-- 04 PROJECTS -->
     <section id="projects" class="sec" aria-labelledby="projects-title">
       <div class="sec__head">
-        <p class="label"><span>(03)</span> <span data-i18n="projects.label">Projects</span></p>
+        <p class="label"><span>(04)</span> <span data-i18n="projects.label">Projects</span></p>
         <h2 id="projects-title" class="big-title" data-i18n-title="projects.title"></h2>
       </div>
       <div class="projects js-projects"></div>
     </section>
 
-    <!-- 04 LIFE -->
+    <!-- 05 LIFE -->
     <section id="life" class="sec sec--ink" aria-labelledby="life-title">
       <div class="sec__head">
-        <p class="label"><span>(04)</span> <span data-i18n="life.label">Beyond class</span></p>
+        <p class="label"><span>(05)</span> <span data-i18n="life.label">Beyond class</span></p>
         <h2 id="life-title" class="big-title" data-i18n-title="life.title"></h2>
       </div>
       <ul class="ach js-ach"></ul>
@@ -150,10 +153,10 @@
       <ul class="stickers js-hobbies"></ul>
     </section>
 
-    <!-- 05 PLANS -->
+    <!-- 06 PLANS -->
     <section id="plans" class="sec plans" aria-labelledby="plans-title">
       <div>
-        <p class="label"><span>(05)</span> <span data-i18n="plans.label">Plans</span></p>
+        <p class="label"><span>(06)</span> <span data-i18n="plans.label">Plans</span></p>
         <h2 id="plans-title" class="big-title big-title--stack" data-i18n-title="plans.title"></h2>
       </div>
       <ol class="steps js-steps"></ol>

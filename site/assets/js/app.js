@@ -4,7 +4,6 @@
 
   var C = window.SITE_CONTENT;
   var LANGS = ["kk", "ru", "en"];
-  var POSTER_GLYPHS = ["KZ×KR", "₸", "N®"]; // decorative art on project cards
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var lang = "en";
 
@@ -115,7 +114,7 @@
       var a = el("article", "proj reveal");
       var poster = hidden(el("div", "proj__poster proj__poster--" + i));
       poster.appendChild(el("span", "proj__num", pad(i)));
-      poster.appendChild(el("span", "proj__glyph", POSTER_GLYPHS[i] || ""));
+      poster.appendChild(el("span", "proj__glyph", p.glyph || ""));
       poster.appendChild(el("span", "sticker", p.sticker));
       a.appendChild(poster);
       var body = el("div", "proj__body");
@@ -126,6 +125,21 @@
       body.appendChild(ul);
       a.appendChild(body);
       pr.appendChild(a);
+    });
+
+    var jobs = $(".js-jobs"); clear(jobs);
+    t.experience.jobs.forEach(function (j, i) {
+      var li = el("li", "job reveal" + (i === 0 ? " job--now" : ""));
+      li.appendChild(el("p", "job__when", j.when));
+      var head = el("div", "job__head");
+      head.appendChild(el("h3", "job__company", j.company));
+      head.appendChild(el("p", "job__role", j.role));
+      li.appendChild(head);
+      var body = el("div", "job__body");
+      body.appendChild(el("p", null, j.text));
+      if (i === 0) body.appendChild(shiftCycle(t.experience));
+      li.appendChild(body);
+      jobs.appendChild(li);
     });
 
     var ach = $(".js-ach"); clear(ach);
@@ -173,6 +187,22 @@
     });
 
     observeReveals();
+  }
+
+  function shiftCycle(x) {
+    var wrap = el("div", "cycle-wrap");
+    var id = "cycle-label";
+    var lab = el("p", "cycle__label", x.cycleLabel); lab.id = id;
+    var ol = el("ol", "cycle"); ol.setAttribute("aria-labelledby", id);
+    [["cycle__day", "08–20", x.day], ["cycle__night", "20–08", x.night], ["cycle__off", "zzz", x.off], ["cycle__off", "zzz", x.off]]
+      .forEach(function (c) {
+        var li = el("li", c[0]);
+        li.appendChild(el("b", null, c[1]));
+        li.appendChild(el("span", null, c[2]));
+        ol.appendChild(li);
+      });
+    wrap.appendChild(lab); wrap.appendChild(ol);
+    return wrap;
   }
 
   /* ---------- toast ---------- */
