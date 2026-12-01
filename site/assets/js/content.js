@@ -17,7 +17,6 @@ window.SITE_CONTENT = {
       sayHi: "Say hi",
       backToTop: "Back to top",
       konami: "Vulnerability found: you know the Konami code. Bounty: 1 coffee ☕",
-      noscript: "This site needs JavaScript to switch languages."
     },
     nav: { about: "About", experience: "Experience", projects: "Projects", life: "Beyond class", plans: "Plans", contact: "Contact" },
     hero: {
@@ -45,10 +44,10 @@ window.SITE_CONTENT = {
     experience: {
       label: "Experience",
       title: { a: "Where I've", em: "worked.", b: "" },
-      cycleLabel: "My shift cycle",
+      cycleLabel: "My shift cycle", now: "now", dayHours: "08–20", nightHours: "20–08",
       day: "Day", night: "Night", off: "Off",
       jobs: [
-        { company: "KMF", role: "SOC analyst", when: "Aug 2026 — now", text: "I monitor alerts, triage incidents and learn to tell real threats from noise. 12-hour shifts, day and night." },
+        { company: "KMF", current: true, role: "SOC analyst", when: "Aug 2026 — now", text: "I monitor alerts, triage incidents and learn to tell real threats from noise. 12-hour shifts, day and night." },
         { company: "Koz AI", role: "ML engineer", when: "Nov 2025 — Mar 2026", text: "A startup chapter: I was on the ML team, working with time-series models and validating model output." },
         { company: "Freedom Pay", role: "Data analyst & engineer intern", when: "Jul — Oct 2025", text: "Built 5+ QlikSense dashboards for business metrics, helped speed up call-centre task handling by 20% and migrated 150 tables (1.5M+ rows) through S3." }
       ]
@@ -114,7 +113,6 @@ window.SITE_CONTENT = {
       sayHi: "Написать",
       backToTop: "Наверх",
       konami: "Найдена уязвимость: вы знаете код Konami. Баунти: 1 кофе ☕",
-      noscript: "Для переключения языков сайту нужен JavaScript."
     },
     nav: { about: "Обо мне", experience: "Опыт", projects: "Проекты", life: "Вне пар", plans: "Планы", contact: "Контакты" },
     hero: {
@@ -142,10 +140,10 @@ window.SITE_CONTENT = {
     experience: {
       label: "Опыт",
       title: { a: "Где я", em: "работал.", b: "" },
-      cycleLabel: "Мой график смен",
+      cycleLabel: "Мой график смен", now: "сейчас", dayHours: "08–20", nightHours: "20–08",
       day: "День", night: "Ночь", off: "Выходной",
       jobs: [
-        { company: "KMF", role: "SOC-аналитик", when: "Авг 2026 — сейчас", text: "Мониторю алерты, разбираю инциденты и учусь отличать настоящие угрозы от шума. Смены по 12 часов, днём и ночью." },
+        { company: "KMF", current: true, role: "SOC-аналитик", when: "Авг 2026 — сейчас", text: "Мониторю алерты, разбираю инциденты и учусь отличать настоящие угрозы от шума. Смены по 12 часов, днём и ночью." },
         { company: "Koz AI", role: "ML-инженер", when: "Ноя 2025 — Мар 2026", text: "Стартап-глава: был в ML-команде, работал с моделями временных рядов и проверял выходные данные моделей." },
         { company: "Freedom Pay", role: "Стажёр data analyst & engineer", when: "Июл — Окт 2025", text: "Построил 5+ дашбордов в QlikSense для бизнес-метрик, помог ускорить обработку задач колл-центра на 20% и мигрировал 150 таблиц (1,5M+ строк) через S3." }
       ]
@@ -211,7 +209,6 @@ window.SITE_CONTENT = {
       sayHi: "Жазу",
       backToTop: "Жоғарыға",
       konami: "Осалдық табылды: сіз Konami кодын білесіз. Баунти: 1 кофе ☕",
-      noscript: "Тілді ауыстыру үшін сайтқа JavaScript қажет."
     },
     nav: { about: "Мен туралы", experience: "Тәжірибе", projects: "Жобалар", life: "Сабақтан тыс", plans: "Жоспарлар", contact: "Байланыс" },
     hero: {
@@ -239,10 +236,10 @@ window.SITE_CONTENT = {
     experience: {
       label: "Тәжірибе",
       title: { a: "Қайда", em: "жұмыс істедім.", b: "" },
-      cycleLabel: "Менің ауысым кестем",
+      cycleLabel: "Менің ауысым кестем", now: "қазір", dayHours: "08–20", nightHours: "20–08",
       day: "Күндіз", night: "Түн", off: "Демалыс",
       jobs: [
-        { company: "KMF", role: "SOC-талдаушы", when: "2026 ж. тамыз — қазір", text: "Алерттерді бақылаймын, инциденттерді талдаймын және нағыз қауіпті шуылдан ажыратуды үйренемін. 12 сағаттық ауысымдар, күндіз де, түнде де." },
+        { company: "KMF", current: true, role: "SOC-талдаушы", when: "2026 ж. тамыз — қазір", text: "Алерттерді бақылаймын, инциденттерді талдаймын және нағыз қауіпті шуылдан ажыратуды үйренемін. 12 сағаттық ауысымдар, күндіз де, түнде де." },
         { company: "Koz AI", role: "ML-инженер", when: "2025 ж. қараша — 2026 ж. наурыз", text: "Стартап кезеңі: ML-командада болдым, уақыттық қатар модельдерімен жұмыс істеп, модельдердің нәтижелерін тексердім." },
         { company: "Freedom Pay", role: "Data analyst & engineer тағылымдамашысы", when: "2025 ж. шілде — қазан", text: "Бизнес-метрикаларға арналған QlikSense-те 5+ дашборд жасадым, колл-орталық тапсырмаларын өңдеуді 20%-ға жылдамдатуға көмектестім және S3 арқылы 150 кестені (1,5M+ жол) көшірдім." }
       ]

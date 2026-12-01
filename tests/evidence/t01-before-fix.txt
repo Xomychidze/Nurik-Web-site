@@ -1,1 +1,0 @@
-FAIL T-01 Language switch from any section - kk/ru/en: lang, title, nav and meta changed; max drift of the current section after a switch = 68px

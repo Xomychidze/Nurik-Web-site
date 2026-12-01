@@ -123,7 +123,7 @@
         poster.appendChild(el("span", "sticker", p.sticker));
         a.appendChild(poster);
         var body = el("div", "proj__body");
-        body.appendChild(el("h3", "proj__title", p.title));
+        body.appendChild(el("h4", "proj__title", p.title));   // R6: h2 section > h3 group > h4 project
         body.appendChild(el("p", null, p.text));
         var ul = el("ul", "tags");
         p.tags.forEach(function (tg) { ul.appendChild(el("li", null, tg)); });
@@ -136,15 +136,17 @@
 
     var jobs = $(".js-jobs"); clear(jobs);
     t.experience.jobs.forEach(function (j, i) {
-      var li = el("li", "job reveal" + (i === 0 ? " job--now" : ""));
+      var li = el("li", "job reveal" + (j.current ? " job--now" : ""));
       li.appendChild(el("p", "job__when", j.when));
       var head = el("div", "job__head");
-      head.appendChild(el("h3", "job__company", j.company));
+      var co = el("h3", "job__company", j.company);
+      if (j.current) co.appendChild(el("span", "job__now", "● " + t.experience.now));   // R3: text from content.js
+      head.appendChild(co);
       head.appendChild(el("p", "job__role", j.role));
       li.appendChild(head);
       var body = el("div", "job__body");
       body.appendChild(el("p", null, j.text));
-      if (i === 0) body.appendChild(shiftCycle(t.experience));
+      if (j.current) body.appendChild(shiftCycle(t.experience));
       li.appendChild(body);
       jobs.appendChild(li);
     });
@@ -201,7 +203,7 @@
     var id = "cycle-label";
     var lab = el("p", "cycle__label", x.cycleLabel); lab.id = id;
     var ol = el("ol", "cycle"); ol.setAttribute("aria-labelledby", id);
-    [["cycle__day", "08–20", x.day], ["cycle__night", "20–08", x.night], ["cycle__off", "zzz", x.off], ["cycle__off", "zzz", x.off]]
+    [["cycle__day", x.dayHours, x.day], ["cycle__night", x.nightHours, x.night], ["cycle__off", "zzz", x.off], ["cycle__off", "zzz", x.off]]
       .forEach(function (c) {
         var li = el("li", c[0]);
         li.appendChild(el("b", null, c[1]));
@@ -219,7 +221,7 @@
     n.textContent = msg;
     n.classList.add("toast--on");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { n.classList.remove("toast--on"); }, 3800);
+    toastTimer = setTimeout(function () { n.classList.remove("toast--on"); n.textContent = ""; }, 3800);   // R7
   }
 
   /* ---------- reveal on scroll ---------- */
@@ -269,6 +271,7 @@
       var open = burger.getAttribute("aria-expanded") !== "true";
       burger.setAttribute("aria-expanded", open ? "true" : "false");
       nav.classList.toggle("nav--open", open);
+      if (open) nav.querySelector("a").focus();   // R2: keyboard users land in the opened menu
     });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
     document.addEventListener("keydown", function (e) {
