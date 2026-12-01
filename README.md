@@ -10,7 +10,7 @@ Design: an editorial streetwear poster. Giant condensed type, cream paper with i
 ## Structure
 
 ```
-site/                    ← upload THIS folder's contents to InfinityFree /htdocs
+site/                    ← the deployed folder (Vercel Root Directory)
   index.html             layout and semantic structure (no text content)
   404.html               trilingual 404 page
   vercel.json            security headers + CSP on Vercel

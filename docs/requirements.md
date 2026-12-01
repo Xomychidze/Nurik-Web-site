@@ -6,7 +6,7 @@
 - **Scope:** a single-page static website with 7 sections (home, about: KBTU / school / Outpeer, experience, projects, beyond class, plans, contact) and three languages.
 - **Constraints:** free static hosting only (Vercel Hobby plan, chosen after the teacher allowed any free host; InfinityFree was tried first, but the new account's FTP was not yet active); no purchased hosting, domain or subscriptions; deadline 06.12.2026.
 - **Exclusions:** authentication and private areas (not needed, so there is no fake login page), contact forms, blog/CMS, analytics.
-- **Risks:** R1 oversharing personal data → privacy classification (T2); R2 wrong Kazakh translation → manual review by the owner; R3 InfinityFree downtime or challenge page → keep a source backup in the repo and a zip; R4 AI-fabricated claims → every claim is checked by the owner, and unknown facts are marked `TODO`.
+- **Risks:** R1 oversharing personal data → privacy classification (T2); R2 wrong Kazakh translation → manual review by the owner; R3 hosting downtime → keep a source backup in the repo and a zip; R4 AI-fabricated claims → every claim is checked by the owner, and unknown facts are marked `TODO`.
 
 ## Functional requirements
 | ID | Requirement |

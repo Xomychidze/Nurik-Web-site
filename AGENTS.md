@@ -2,7 +2,7 @@
 
 ## Scope
 Static personal website for one person (Nurik). Three languages: kk, ru, en. Hosted on Vercel as static files (no build step, Root Directory = `site`). `.htaccess` is kept for Apache hosts.
-Out of scope: login/authentication, databases, contact forms that send email (InfinityFree blocks `mail()`), analytics, third-party scripts and CDN fonts.
+Out of scope: login/authentication, databases, contact forms that send email (no backend), analytics, third-party scripts and CDN fonts.
 
 ## Repository map
 - `site/index.html`: structure only. Text nodes use `data-i18n="path.to.key"` and are filled at runtime.

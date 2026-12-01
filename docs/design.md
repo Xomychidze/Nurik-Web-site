@@ -59,7 +59,7 @@ A static client-side site with no backend and no build step. Three layers are ke
 2. **No framework; fonts self-hosted instead of Google Fonts CDN.**
    - Pro: no third-party requests (privacy, NFR-04), a strict `'self'`-only CSP is possible, and Kazakh letters (Cyrillic Extended subset) are guaranteed.
    - Con: ~200 KB of font files to host and update ourselves; licences must be shipped (OFL files in `assets/fonts/`).
-3. **No contact form.** InfinityFree disables `mail()`, and a form would add spam and input-validation risk. Links to GitHub/Telegram are safer and work on any host.
+3. **No contact form.** A static host has no backend to send mail, and a form would add spam and input-validation risk. Links to GitHub/Telegram are safer and work on any host.
 4. **Vercel instead of InfinityFree.**
    - Pro: HTTPS from the first deploy, auto-deploy on every push to GitHub, no anti-bot interstitial page, and headers set in `vercel.json`.
    - Con: differs from the hosting named in the brief (allowed by the teacher). The site depends on a commercial free tier.
@@ -76,7 +76,7 @@ flowchart LR
   V --> UC5[Open contact link]
   V --> UC6[Trigger easter egg]
   O([Owner]) --> UC7[Edit content.js]
-  O --> UC8[Deploy to InfinityFree]
+  O --> UC8[Deploy to Vercel]
   UC2 -. includes .-> UC9[Persist choice in localStorage + URL]
 ```
 
