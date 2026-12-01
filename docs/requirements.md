@@ -72,3 +72,4 @@ Changes after each checkpoint: _record here after each supervision (date, what t
 
 - 2026-12-01 (owner review of v1): v1 ("SOC console" neon theme) looked too generic and AI-made → redesigned as an editorial streetwear poster (cream/ink/orange/teal, condensed display type). Courses section removed at the owner's request; day/night theme toggle dropped (FR-10 and AC-10/11 rewritten).
 - 2026-12-01 (owner review of v2): added Experience section (KMF, koz AI, Freedom, outsourcing), school and Outpeer tiles; projects replaced with game projects (GameHub, Forest Racing) and Outpeer work; Telegram link added.
+- 2026-12-01 (owner review of v3, dates from CV): experience filled (KMF, Koz AI, Freedom Pay with dates and results); projects = Outpeer AI Engineer course (Crime Recognition, Emotion Recognition, Movie Recommender) + Unity games from CV; outsourcing row and non-CV games removed; achievements: Senate Head of Education, ICPC 2024, CTF 2024.

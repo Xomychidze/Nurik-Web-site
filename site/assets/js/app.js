@@ -110,21 +110,28 @@
     }
 
     var pr = $(".js-projects"); clear(pr);
-    t.projects.items.forEach(function (p, i) {
-      var a = el("article", "proj reveal");
-      var poster = hidden(el("div", "proj__poster proj__poster--" + i));
-      poster.appendChild(el("span", "proj__num", pad(i)));
-      poster.appendChild(el("span", "proj__glyph", p.glyph || ""));
-      poster.appendChild(el("span", "sticker", p.sticker));
-      a.appendChild(poster);
-      var body = el("div", "proj__body");
-      body.appendChild(el("h3", "proj__title", p.title));
-      body.appendChild(el("p", null, p.text));
-      var ul = el("ul", "tags");
-      p.tags.forEach(function (tg) { ul.appendChild(el("li", null, tg)); });
-      body.appendChild(ul);
-      a.appendChild(body);
-      pr.appendChild(a);
+    [["outpeer", t.projects.outpeerTitle], ["games", t.projects.gamesTitle]].forEach(function (g) {
+      var items = t.projects.items.filter(function (p) { return p.group === g[0]; });
+      if (!items.length) return;
+      pr.appendChild(el("h3", "proj-group", g[1]));
+      var grid = el("div", "projects projects--" + g[0]);
+      items.forEach(function (p, i) {
+        var a = el("article", "proj reveal");
+        var poster = hidden(el("div", "proj__poster proj__poster--" + g[0] + i));
+        poster.appendChild(el("span", "proj__num", pad(i)));
+        poster.appendChild(el("span", "proj__glyph", p.glyph || ""));
+        poster.appendChild(el("span", "sticker", p.sticker));
+        a.appendChild(poster);
+        var body = el("div", "proj__body");
+        body.appendChild(el("h3", "proj__title", p.title));
+        body.appendChild(el("p", null, p.text));
+        var ul = el("ul", "tags");
+        p.tags.forEach(function (tg) { ul.appendChild(el("li", null, tg)); });
+        body.appendChild(ul);
+        a.appendChild(body);
+        grid.appendChild(a);
+      });
+      pr.appendChild(grid);
     });
 
     var jobs = $(".js-jobs"); clear(jobs);
