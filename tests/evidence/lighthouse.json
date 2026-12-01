@@ -1,0 +1,34 @@
+{
+  "mobile": {
+    "scores": {
+      "performance": 94,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "1.3\u00a0s",
+      "largest-contentful-paint": "1.3\u00a0s",
+      "total-blocking-time": "70\u00a0ms",
+      "cumulative-layout-shift": "0.141"
+    },
+    "lighthouseVersion": "13.6.0",
+    "url": "http://localhost:8765/?lang=en"
+  },
+  "desktop": {
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "0.3\u00a0s",
+      "largest-contentful-paint": "0.3\u00a0s",
+      "total-blocking-time": "0\u00a0ms",
+      "cumulative-layout-shift": "0.096"
+    },
+    "lighthouseVersion": "13.6.0",
+    "url": "http://localhost:8765/?lang=en"
+  }
+}

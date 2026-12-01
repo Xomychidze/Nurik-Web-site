@@ -1,0 +1,107 @@
+[
+  {
+    "id": "T-01",
+    "name": "Header navigation reaches every section",
+    "covers": "FR-02, NFR-02",
+    "result": "PASS",
+    "detail": "all 6 links scroll the section to the top"
+  },
+  {
+    "id": "T-02",
+    "name": "Language switch kk/ru/en changes lang, title, meta and labels",
+    "covers": "FR-02, AC-01",
+    "result": "PASS",
+    "detail": "kk: lang=kk, nav='Тәжірибе'; ru: lang=ru, nav='Опыт'; en: lang=en, nav='Experience'"
+  },
+  {
+    "id": "T-03",
+    "name": "Reader stays on the same section after switching language 3 times",
+    "covers": "AC-01",
+    "result": "PASS",
+    "detail": "#projects top before 84px, after 84px"
+  },
+  {
+    "id": "T-04",
+    "name": "Language kept in URL and after reload; shared ?lang= link opens that language",
+    "covers": "FR-03, AC-02",
+    "result": "PASS",
+    "detail": "URL ?lang=ru; reload → ru; fresh visit to ?lang=kk → kk"
+  },
+  {
+    "id": "T-05",
+    "name": "No JavaScript errors on load and while switching",
+    "covers": "NFR-08",
+    "result": "PASS",
+    "detail": "console clean"
+  },
+  {
+    "id": "T-06",
+    "name": "Required content present (education, school, experience, projects, activities, plans, privacy)",
+    "covers": "FR-04..FR-09, AC-03",
+    "result": "PASS",
+    "detail": "all present"
+  },
+  {
+    "id": "T-07",
+    "name": "Contact links safe; no phone, e-mail or address published",
+    "covers": "FR-09, NFR-04, AC-08",
+    "result": "PASS",
+    "detail": "2 external links, all target=_blank rel=noopener noreferrer; phones=0, e-mails=0"
+  },
+  {
+    "id": "T-08",
+    "name": "No horizontal scroll from 360 to 1920 px",
+    "covers": "NFR-01, AC-05",
+    "result": "PASS",
+    "detail": "360px→360, 390px→390, 768px→768, 1024px→1024, 1366px→1366, 1920px→1920"
+  },
+  {
+    "id": "T-09",
+    "name": "Mobile menu opens, closes on link tap and on Esc",
+    "covers": "FR-11, AC-04",
+    "result": "FAIL",
+    "detail": "hidden at start=True, opens=True, aria-expanded=true, closes on link=True, keyboard focus moves into menu=False, closes on Esc=True"
+  },
+  {
+    "id": "T-10",
+    "name": "Keyboard: skip link is first; focused controls show an outline",
+    "covers": "NFR-03, AC-06",
+    "result": "PASS",
+    "detail": "first Tab → .skip-link; next 14 Tab stops all have a visible outline=True; ring colour rgb(255, 77, 0) (ink, 15.6:1 on paper)"
+  },
+  {
+    "id": "T-11",
+    "name": "Animations run normally and are off with reduced motion",
+    "covers": "FR-10, AC-07, AC-10",
+    "result": "PASS",
+    "detail": "marquee animation: reduced=none, normal=marquee"
+  },
+  {
+    "id": "T-12",
+    "name": "UTF-8 and web fonts cover all Kazakh letters",
+    "covers": "NFR-08, T5",
+    "result": "PASS",
+    "detail": "charset=UTF-8; Oswald/Inter/Cormorant cover ӘҒҚҢӨҰҮҺІ: [True, True, True]"
+  },
+  {
+    "id": "T-13",
+    "name": "Konami code shows the toast in the current language",
+    "covers": "AC-11",
+    "result": "PASS",
+    "detail": "toast: 'Найдена уязвимость: вы знаете код Konami. Баунти: 1 кофе ☕'"
+  },
+  {
+    "id": "T-14",
+    "name": "Page weight < 300 KB and no third-party requests",
+    "covers": "NFR-04, NFR-06",
+    "result": "PASS",
+    "detail": "187 KB, third-party requests: 0"
+  },
+  {
+    "id": "T-15",
+    "name": "axe-core WCAG 2.1 A/AA scan",
+    "covers": "NFR-03",
+    "result": "FAIL",
+    "detail": "[{\"id\": \"color-contrast\", \"impact\": \"serious\", \"n\": 16}]"
+  }
+]

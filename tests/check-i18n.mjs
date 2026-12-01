@@ -19,4 +19,11 @@ for (const l of ["kk", "ru", "en"]) walk(C[l], l);
 const todos = JSON.stringify(C).match(/TODO[^"]*/g) || [];
 if (empties.length) { ok = false; console.log("empty:", empties); }
 if (todos.length) console.log("WARN placeholders left:", todos);
-console.log(ok ? "i18n OK: same keys in kk/ru/en" : "i18n FAILED"); process.exit(ok ? 0 : 1);
+// every data-i18n / data-i18n-title key used in index.html must exist in every language
+const html = fs.readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+const used = [...html.matchAll(/data-i18n(?:-title)?="([^"]+)"/g)].map(m => m[1]);
+for (const l of ["kk", "ru", "en"]) {
+  const miss = used.filter(k => k.split(".").reduce((o, p) => (o == null ? undefined : o[p]), C[l]) === undefined);
+  if (miss.length) { ok = false; console.log(l, "keys used in index.html but missing:", miss); }
+}
+console.log(ok ? `i18n OK: same keys in kk/ru/en; all ${used.length} keys used in index.html exist` : "i18n FAILED"); process.exit(ok ? 0 : 1);

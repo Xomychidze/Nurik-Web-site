@@ -1,0 +1,1 @@
+html-validate (recommended preset): 0 errors, 0 warnings for site/index.html and site/404.html — 2026-12-01
