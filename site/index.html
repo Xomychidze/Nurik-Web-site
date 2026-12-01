@@ -9,9 +9,12 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nurik — student by day, SOC analyst by night">
   <meta property="og:description" content="Personal website of Nurik: KBTU student, SOC analyst, future web pentester.">
-  <link rel="alternate" hreflang="kk" href="?lang=kk">
-  <link rel="alternate" hreflang="ru" href="?lang=ru">
-  <link rel="alternate" hreflang="en" href="?lang=en">
+  <link rel="canonical" href="https://nurik-web-site-site.vercel.app/">
+  <meta property="og:url" content="https://nurik-web-site-site.vercel.app/">
+  <link rel="alternate" hreflang="kk" href="https://nurik-web-site-site.vercel.app/?lang=kk">
+  <link rel="alternate" hreflang="ru" href="https://nurik-web-site-site.vercel.app/?lang=ru">
+  <link rel="alternate" hreflang="en" href="https://nurik-web-site-site.vercel.app/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://nurik-web-site-site.vercel.app/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css">
@@ -35,9 +38,9 @@
     <div class="top__right">
       <div class="lang" role="group" aria-labelledby="lang-label">
         <span id="lang-label" class="visually-hidden" data-i18n="ui.language">Language</span>
-        <button type="button" data-lang="kk" lang="kk">ҚАЗ</button>
-        <button type="button" data-lang="ru" lang="ru">РУС</button>
-        <button type="button" data-lang="en" lang="en">ENG</button>
+        <button type="button" data-lang="kk" lang="kk">ҚАЗ<span class="visually-hidden"> — Қазақша</span></button>
+        <button type="button" data-lang="ru" lang="ru">РУС<span class="visually-hidden"> — Русский</span></button>
+        <button type="button" data-lang="en" lang="en">ENG<span class="visually-hidden"> — English</span></button>
       </div>
       <a class="pill pill--dark top__cta" href="#contact"><span data-i18n="ui.sayHi">Say hi</span> <span aria-hidden="true">↗</span></a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -79,7 +82,6 @@
             <path d="M20 250 C 120 120, 240 180, 270 90" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
           </g>
         </svg>
-        <img class="portrait js-portrait" alt="" hidden>
         <div class="badge-rot">
           <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
             <text><textPath href="#circ" class="js-badge" textLength="486" lengthAdjust="spacing">NIGHT SHIFT • DAY SHIFT •</textPath></text></svg>
@@ -104,7 +106,7 @@
     <!-- 02 ABOUT -->
     <section id="about" class="sec" aria-labelledby="about-title">
       <p class="label"><span>(02)</span> <span data-i18n="about.label">About</span></p>
-      <h2 id="about-title" class="statement" data-i18n-title="about.title"></h2>
+      <h2 id="about-title" class="statement" data-i18n-title="about.title">I study Information Systems at KBTU.</h2>
       <div class="about-grid">
         <article class="tile tile--paper reveal">
           <p class="tile__big" data-i18n="about.kbtu.title">KBTU</p>
@@ -128,7 +130,7 @@
     <section id="experience" class="sec" aria-labelledby="exp-title">
       <div class="sec__head">
         <p class="label"><span>(03)</span> <span data-i18n="experience.label">Experience</span></p>
-        <h2 id="exp-title" class="big-title" data-i18n-title="experience.title"></h2>
+        <h2 id="exp-title" class="big-title" data-i18n-title="experience.title">Where I've worked.</h2>
       </div>
       <ol class="jobs js-jobs"></ol>
     </section>
@@ -137,7 +139,7 @@
     <section id="projects" class="sec" aria-labelledby="projects-title">
       <div class="sec__head">
         <p class="label"><span>(04)</span> <span data-i18n="projects.label">Projects</span></p>
-        <h2 id="projects-title" class="big-title" data-i18n-title="projects.title"></h2>
+        <h2 id="projects-title" class="big-title" data-i18n-title="projects.title">Things I've built.</h2>
       </div>
       <div class="js-projects"></div>
     </section>
@@ -146,7 +148,7 @@
     <section id="life" class="sec sec--ink" aria-labelledby="life-title">
       <div class="sec__head">
         <p class="label"><span>(05)</span> <span data-i18n="life.label">Beyond class</span></p>
-        <h2 id="life-title" class="big-title" data-i18n-title="life.title"></h2>
+        <h2 id="life-title" class="big-title" data-i18n-title="life.title">Beyond class.</h2>
       </div>
       <ul class="ach js-ach"></ul>
       <h3 class="hob__title" data-i18n="life.hobTitle">Things I'm into</h3>
@@ -157,7 +159,7 @@
     <section id="plans" class="sec plans" aria-labelledby="plans-title">
       <div>
         <p class="label"><span>(06)</span> <span data-i18n="plans.label">Plans</span></p>
-        <h2 id="plans-title" class="big-title big-title--stack" data-i18n-title="plans.title"></h2>
+        <h2 id="plans-title" class="big-title big-title--stack" data-i18n-title="plans.title">A simple plan.</h2>
       </div>
       <ol class="steps js-steps"></ol>
     </section>
@@ -166,7 +168,7 @@
     <section id="contact" class="sec" aria-labelledby="contact-title">
       <div class="cta-bar reveal">
         <p class="label label--light"><span>(✶)</span> <span data-i18n="contact.label">Contact</span></p>
-        <h2 id="contact-title" class="cta-bar__title" data-i18n-title="contact.title"></h2>
+        <h2 id="contact-title" class="cta-bar__title" data-i18n-title="contact.title">Let's build something secure together.</h2>
         <ul class="cta-bar__links js-links"></ul>
       </div>
       <div class="contact-notes">

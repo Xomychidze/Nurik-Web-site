@@ -9,6 +9,8 @@
   --ink-2: #1c1c1c;
   --muted: #5b554c;
   --orange: #ff4d00;
+  --orange-text: #b83500;   /* small text on paper: 4.9:1 */
+  --orange-big: #d63f00;    /* large text on paper: 3.8:1 */
   --teal: #6fd3c6;
   --cream: #f7f2e8;
   --line: rgba(17, 17, 17, .18);
@@ -67,6 +69,7 @@ em { font-style: normal; }
 .pill--light { background: var(--cream); color: var(--ink); border-color: var(--cream); }
 .pill--big { min-height: 58px; padding: 14px 26px; font-size: 17px; }
 .pill__sub { font-weight: 400; opacity: .7; }
+.pill--orange .pill__sub { opacity: 1; }
 .pill--off { opacity: .45; }
 .pill--off:hover { transform: none; }
 .dot { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--cream); font-size: 9px; padding-left: 2px; }
@@ -113,14 +116,16 @@ em { font-style: normal; }
 main { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); outline: none; }
 .sec { padding: clamp(72px, 10vw, 140px) 0 0; }
 .label { display: flex; gap: 8px; align-items: center; font: 600 14px/1 var(--sans); color: var(--muted); margin-bottom: 22px; }
-.label span:first-child { color: var(--orange); }
+.label span:first-child { color: var(--orange-text); }
+.sec--ink .label span:first-child, .label--light span:first-child { color: var(--orange); }
 .label--light { color: rgba(247, 242, 232, .7); }
 
 .big-title { font: 700 clamp(46px, 7.4vw, 116px)/.9 var(--display); text-transform: uppercase; letter-spacing: -.01em; }
 .big-title em, .statement em, .cta-bar__title em {
   font-family: var(--serif); font-style: italic; font-weight: 500; text-transform: none;
-  color: var(--orange); letter-spacing: -.01em;
+  color: var(--orange-big); letter-spacing: -.01em;
 }
+.sec--ink .big-title em, .cta-bar__title em { color: var(--orange); }
 .big-title em { font-size: 1.08em; }
 .big-title--stack em { display: block; }
 .sec__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 40px; margin-bottom: clamp(28px, 4vw, 52px); }
@@ -211,9 +216,9 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); outline
 .job:hover { background: var(--paper-2); }
 .job__when { font: 600 14px/1.4 var(--sans); color: var(--muted); padding-top: .5em; }
 .job__company { font: 700 clamp(44px, 6vw, 88px)/.9 var(--display); text-transform: uppercase; letter-spacing: -.01em; }
-.job__role { margin-top: 8px; font: 500 18px var(--display); text-transform: uppercase; color: #c43a00; }
+.job__role { margin-top: 8px; font: 500 18px var(--display); text-transform: uppercase; color: var(--orange-text); }
 .job__body { font-size: 16px; color: var(--ink-2); padding-top: .4em; }
-.job--now .job__company::after { content: "● now"; margin-left: 14px; vertical-align: super; font: 600 13px var(--sans); color: var(--orange); letter-spacing: 0; text-transform: none; }
+.job--now .job__company::after { content: "● now"; margin-left: 14px; vertical-align: super; font: 600 13px var(--sans); color: var(--orange-text); letter-spacing: 0; text-transform: none; }
 html[lang="ru"] .job--now .job__company::after { content: "● сейчас"; }
 html[lang="kk"] .job--now .job__company::after { content: "● қазір"; }
 
@@ -286,7 +291,7 @@ html[lang="kk"] .job--now .job__company::after { content: "● қазір"; }
 .plans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .steps { border-top: 1.5px solid var(--ink); }
 .step { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 18px; padding: 24px 0; border-bottom: 1px solid var(--line); }
-.step__n { font: 700 44px/1 var(--display); color: var(--orange); }
+.step__n { font: 700 44px/1 var(--display); color: var(--orange-big); }
 .step__when { font-size: 13px; font-weight: 600; color: var(--muted); }
 .step__title { font: 500 clamp(26px, 2.6vw, 36px)/1.05 var(--display); text-transform: uppercase; margin: 4px 0 8px; }
 .step__text { font-size: 16px; color: var(--ink-2); }
@@ -306,7 +311,7 @@ html[lang="kk"] .job--now .job__company::after { content: "● қазір"; }
 .foot__word span { color: var(--orange); }
 .foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 20px; padding-top: 16px; border-top: 1.5px solid var(--ink); font-size: 14px; color: var(--muted); }
 .foot__row a { color: var(--ink); font-weight: 600; }
-.foot__hint { opacity: .6; }
+.foot__hint { opacity: 1; }
 
 /* ---------- toast ---------- */
 .toast {
